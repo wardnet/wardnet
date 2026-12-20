@@ -13,7 +13,8 @@ use crate::verify::{read_artifacts, verify};
 /// `(public_key_text, signature_text)`. Uses an unencrypted keypair —
 /// these keys live for the duration of one test.
 fn signed(payload: &[u8]) -> (String, String) {
-    let keypair = KeyPair::generate_unencrypted_keypair().expect("generate keypair");
+    let keypair = KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+        .expect("generate keypair");
     let pk_text = keypair.pk.to_box().expect("pk to_box").into_string();
     let mut reader = Cursor::new(payload);
     let signature_box = sign(
