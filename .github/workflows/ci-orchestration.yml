@@ -108,33 +108,6 @@ jobs:
       actions: read
       contents: read
       packages: read
-      security-events: write
-
-  test:
-    needs: [attest, build, preflight]
-    if: needs.attest.outputs.validated != 'true' && needs.preflight.outputs.run-test != 'false'
-    uses: ./.github/workflows/ci-test.yml
-    # `inherit` rather than an enumerated `secrets:` block, and semgrep's
-    # secrets-inherit rule is answered rather than silenced: gt renders this
-    # orchestrator for every repository and cannot know their secret names, so
-    # there is no list to write. The callee is this same repository's own
-    # workflow, so no secret crosses a trust boundary that `inherit` did not
-    # already sit inside.
-    # nosemgrep: yaml.github-actions.security.secrets-inherit.secrets-inherit
-    secrets: inherit
-    # Widened beyond the stage baseline (contents: read, packages: read) by
-    # pipeline.ci.stage_permissions in .gt-repo.yaml.
-    #
-    # A called workflow can only narrow what its caller grants, so a leaf that
-    # genuinely needs more — uploading SARIF to code scanning, pushing a build
-    # cache to a registry — cannot ask for it back. The calling job grants it
-    # here and the leaf narrows from it. Every scope below was named
-    # explicitly in the spec, so the grant is reviewable in this diff rather
-    # than implied by a template.
-    permissions:
-      contents: write
-      packages: read
-      pull-requests: write
 
   end2end:
     needs: [attest, preflight]
@@ -170,11 +143,51 @@ jobs:
     if: needs.attest.outputs.validated != 'true'
     uses: pedromvgomes/gt/.github/workflows/reusable-governance.yml@v5
 
+  lydite:
+    needs: [attest]
+    # No skip guard, unlike the stages above: this job is the only publisher
+    # of the required lydite/referral status, and a skipped job publishes
+    # nothing. On a merge_group run reusable-attest.yml walks the queue ref
+    # back to the queued PRs' heads, so `validated` can be true on a commit no
+    # earlier run ever reported lydite/referral under — skipping on that
+    # stalls the entry on a check nothing can report. `!cancelled()` alone:
+    # still runs when a dependency fails, since a real referral verdict on a
+    # failing tree is more useful than none.
+    if: "!cancelled()"
+    uses: pedromvgomes/gt/.github/workflows/reusable-lydite.yml@v5
+    permissions:
+      contents: read
+      statuses: write
+      id-token: write
+      pull-requests: write
+
+  # Records the coverage baseline the pull-request gate compares against.
+  # Without it the gate has nothing to measure a PR's coverage against. Gated
+  # on coverage, not only on lydite being enabled: a repo with nothing lydite
+  # can measure has no gate this would feed, and would otherwise hold
+  # contents: write to record a baseline for a comparison that never runs.
+  lydite-baseline:
+    # attest, not lydite: a referral verdict on the merged tree has no bearing
+    # on what the baseline should say, and gating the record on it would leave
+    # the default branch without one exactly when a referral is outstanding.
+    needs: [attest]
+    # `push:` above is filtered to the default branch, and no other trigger of
+    # this workflow reports as a push — so this is "on the default branch, and
+    # only there" without a second condition on github.ref to keep in step.
+    if: github.event_name == 'push'
+    uses: pedromvgomes/gt/.github/workflows/reusable-lydite-baseline.yml@v5
+    # Deliberately absent from ci-gate's needs. A push to the default
+    # branch has nothing left to merge, so the gate there is informational; a
+    # baseline that failed to record is worth a red job, not a red gate on a
+    # commit already on main.
+    permissions:
+      contents: write
+
   # The single required check. `if: always()` so it still reports when a stage
   # was skipped, and a skipped stage passes — that is the point of preflight.
   ci-gate:
     name: ci-gate
-    needs: [attest, preflight, build, test, end2end, conventional-commits, governance]
+    needs: [attest, preflight, build, end2end, conventional-commits, governance, lydite]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

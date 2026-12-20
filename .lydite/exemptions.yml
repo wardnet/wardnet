@@ -1,0 +1,30 @@
+# Managed by gt — edit .gt-repo.yaml, then run `gt repo sync`.
+#
+# What lydite lets merge without a human reading it. A change merges unread
+# only when a single entry covers every path it touched and that entry's
+# condition holds; everything else is referred.
+#
+# dependency-version-bump is derived from the dependabot: block. It lists only
+# files lydite reads a version comparison from — never Cargo.toml or
+# package.json, so an edit to one of those alone stays referred — and
+# ecosystems lydite cannot read contribute nothing. Turn it off with
+# lydite.exempt_dependency_bumps: false, and add repository-specific entries
+# under lydite.exemptions.
+#
+# lydite reads this file from the base commit and refers any pull request that
+# changes it, which then needs a `/lydite clear`. Keep such a pull request to
+# this file alone.
+exemptions:
+  - name: dependency-version-bump
+    reason: 'A version bump of a dependency the base already declares, in a file lydite reads a version comparison from on both sides. A bump is exempt only when it stays within patch or minor and its licence and SCA rows are green, whoever wrote it. Rendered by gt from the dependabot: block of .gt-repo.yaml.'
+    paths:
+      - source/daemon/Cargo.lock
+      - source/daemon/fuzz/Cargo.lock
+      - source/end2end-tests/daemon/package-lock.json
+      - source/end2end-tests/web-ui/package-lock.json
+      - source/package-lock.json
+      - source/sdk/wardnet-go/go.mod
+      - source/sdk/wardnet-go/go.sum
+      - source/wctl/go.mod
+      - source/wctl/go.sum
+    versions: patch-and-minor

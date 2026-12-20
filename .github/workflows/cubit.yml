@@ -61,7 +61,7 @@ jobs:
       ci: ${{ steps.detect.outputs.ci }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -87,7 +87,7 @@ jobs:
       pull-requests: write # post/update the sticky performance comment (compare, on PRs)
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -98,7 +98,7 @@ jobs:
       - uses: ./.github/actions/setup-rust
 
       # Moving major tag: cubit advances `v0` on each 0.x release, so fixes flow
-      # here without a wardnet bump (same pattern as bulwark's @v1). Pin to an
+      # here without a wardnet bump (same pattern as gt's @v5). Pin to an
       # exact version once cubit reaches 1.0. cubit runs bench-command itself
       # (once for record, twice for a paired compare).
       - uses: wardnet/cubit@v0

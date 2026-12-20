@@ -49,8 +49,7 @@ on:
 
 # Explicit scopes (not read-all) so this leaf's workflow-level stays a
 # subset of the caller's workflow-level — GitHub's reusable-workflow
-# permission rules reject leaf > caller. `check-daemon` escalates to
-# `security-events: write` via its own job-level block.
+# permission rules reject leaf > caller.
 permissions:
   contents: read
   # The build-web job installs the web apps, which pull
@@ -70,13 +69,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      # Upload clippy SARIF to Code Scanning.
-      security-events: write
       actions: read
       contents: read
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -89,35 +86,8 @@ jobs:
           # two lineages held two ~900MB copies of the same dependency build.
           shared-key: daemon-debug
 
-      - name: Install clippy SARIF tooling
-        uses: taiki-e/install-action@1ed6d7be6168f6c9046541087ff549b6bc581fdf # v2
-        with:
-          tool: clippy-sarif,sarif-fmt
-
       - name: Check
-        # SARIF_OUT flips `make check-daemon` into piping clippy output
-        # through clippy-sarif — single clippy run, SARIF as by-product.
-        run: make check-daemon SARIF_OUT=rust-clippy-results.sarif
-
-      - name: Upload clippy findings to Code Scanning
-        # Upload even if Check failed (captures the warnings that caused
-        # the failure) — but only when SARIF was actually written. If
-        # cargo fmt --check fails (runs before clippy), no SARIF exists;
-        # hashFiles evaluates to empty and the upload is skipped.
-        #
-        # `category` is pinned explicitly so a push to main and
-        # a pull request publish under the same identifier.
-        # Without this, upload-sarif derives the category from the
-        # caller workflow path, and code-scanning flags PRs with
-        # "1 configuration not found" because the PR's category has no
-        # counterpart in main's baseline — which surfaces as a NEUTRAL
-        # conclusion and blocks merges under the `code_quality` rule.
-        if: always() && hashFiles('rust-clippy-results.sarif') != ''
-        uses: github/codeql-action/upload-sarif@db488ddef3bf6cb639b32c2e9a7c0a7ea8271d28 # v4
-        with:
-          sarif_file: rust-clippy-results.sarif
-          category: rust-clippy
-          wait-for-processing: true
+        run: make check-daemon
 
   check-openapi:
     name: Check OpenAPI drift
@@ -126,7 +96,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -150,7 +120,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -164,7 +134,7 @@ jobs:
         run: make build-web
 
       - name: Upload dist
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: web-ui-dist
           # The daemon embeds all three web trees (user-app, admin-app,
@@ -207,7 +177,7 @@ jobs:
             build-mock: false
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -219,7 +189,7 @@ jobs:
       # source/ (the common ancestor of the three dist trees), so extract it
       # there to restore source/{admin-site,user-app,admin-app}/dist/.
       - name: Download web-ui dist
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: web-ui-dist
           path: source/
@@ -361,7 +331,7 @@ jobs:
             wardnet-postupgrade.service
 
       - name: Upload wardnetd artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wardnetd-${{ matrix.arch }}-unsigned
           path: build-artefacts/wardnetd-${{ matrix.arch }}.tar.gz
@@ -382,7 +352,7 @@ jobs:
 
       - name: Upload wardnetd-mock artifact (x86_64 only)
         if: matrix.build-mock
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wardnet-mock-x86_64
           path: build-artefacts/wardnet-mock-x86_64.tar.gz

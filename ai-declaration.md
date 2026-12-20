@@ -27,8 +27,9 @@ Project tag: **[AIP]** — AI Project.
 Every line that ships is reviewed by a human before merge, and the
 project's correctness gates apply identically to generated and
 hand-written code: `cargo clippy` at deny-warnings, the full test suite,
-end-to-end tests against a real kernel in Docker, `cargo audit` on every
-build, CodeQL, and OpenSSF Scorecard. AI assistance changed how the code
+end-to-end tests against a real kernel in Docker, and lydite's coverage,
+vulnerability, SAST and licence gates on every pull request, and OpenSSF
+Scorecard. AI assistance changed how the code
 was written; it did not lower the bar for what gets in.
 
 And the assurance that counts for more than any of the above: I run

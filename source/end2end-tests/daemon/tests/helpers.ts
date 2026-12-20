@@ -44,7 +44,7 @@ export const DAEMON_AGENT =
 
 // Setup-wizard credentials. Generated per-process so a leaked log line
 // can't be replayed against a real instance. `randomBytes` (vs
-// `Math.random`) keeps CodeQL's js/insecure-randomness rule happy --
+// `Math.random`) keeps insecure-randomness SAST rules happy --
 // the credential is test-only and never leaves the compose stack, but
 // the rule fires on shape, not reachability.
 export const ADMIN_USERNAME = "admin";
