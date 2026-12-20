@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "tool": "criterion",
+  "commit": "126826b0b9f69e6b425e8a4d1dd1e2fc6c829ce2",
+  "branch": "main",
+  "timestamp": "2026-12-20T17:51:52Z",
+  "measurements": [
+    {
+      "id": "authoritative/lookup_cname/10",
+      "unit": "ns",
+      "value": 35.560655727112895,
+      "lower": 35.48315131401271,
+      "upper": 35.67386518404358
+    },
+    {
+      "id": "authoritative/lookup_cname/100",
+      "unit": "ns",
+      "value": 36.46537771570244,
+      "lower": 36.420951465641515,
+      "upper": 36.48484826082135
+    },
+    {
+      "id": "authoritative/lookup_cname/1000",
+      "unit": "ns",
+      "value": 36.054395323346725,
+      "lower": 36.02849536471324,
+      "upper": 36.10310281012216
+    },
+    {
+      "id": "authoritative/lookup_hit/10",
+      "unit": "ns",
+      "value": 36.22055280025626,
+      "lower": 36.184695845832266,
+      "upper": 36.26559032945932
+    },
+    {
+      "id": "authoritative/lookup_hit/100",
+      "unit": "ns",
+      "value": 36.11726842720432,
+      "lower": 36.07829409431974,
+      "upper": 36.14202315727957
+    },
+    {
+      "id": "authoritative/lookup_hit/1000",
+      "unit": "ns",
+      "value": 36.21369687145426,
+      "lower": 36.18975075348244,
+      "upper": 36.23864444478068
+    },
+    {
+      "id": "authoritative/lookup_miss/10",
+      "unit": "ns",
+      "value": 16.74708442440461,
+      "lower": 16.729623214092193,
+      "upper": 16.771556426075357
+    },
+    {
+      "id": "authoritative/lookup_miss/100",
+      "unit": "ns",
+      "value": 17.378933187526364,
+      "lower": 17.367580221691558,
+      "upper": 17.39988900840215
+    },
+    {
+      "id": "authoritative/lookup_miss/1000",
+      "unit": "ns",
+      "value": 16.647485086751296,
+      "lower": 16.63876351631385,
+      "upper": 16.658968704586165
+    },
+    {
+      "id": "authoritative/match_forwarding_rule/10",
+      "unit": "ns",
+      "value": 29.74656724032956,
+      "lower": 29.73327600717407,
+      "upper": 29.756843787543822
+    },
+    {
+      "id": "authoritative/match_forwarding_rule/100",
+      "unit": "ns",
+      "value": 223.98444353070175,
+      "lower": 223.9325101010101,
+      "upper": 224.0310377875137
+    },
+    {
+      "id": "authoritative/match_forwarding_rule/1000",
+      "unit": "ns",
+      "value": 2227.008858113405,
+      "lower": 2226.4473523152874,
+      "upper": 2227.912743847036
+    },
+    {
+      "id": "dns_cache/get_hit",
+      "unit": "ns",
+      "value": 114.40343727510361,
+      "lower": 114.37602015803438,
+      "upper": 114.4570418607003
+    },
+    {
+      "id": "dns_cache/get_hit/threads=1",
+      "unit": "ns",
+      "value": 109.44702421834413,
+      "lower": 109.27203599888807,
+      "upper": 109.60697040700083
+    },
+    {
+      "id": "dns_cache/get_hit/threads=16",
+      "unit": "ns",
+      "value": 782.6108613208797,
+      "lower": 774.0719197138314,
+      "upper": 788.4180378110215
+    },
+    {
+      "id": "dns_cache/get_hit/threads=4",
+      "unit": "ns",
+      "value": 186.86093716916218,
+      "lower": 185.1210734845606,
+      "upper": 188.00050047649293
+    },
+    {
+      "id": "dns_cache/get_hit/threads=8",
+      "unit": "ns",
+      "value": 402.5223153564465,
+      "lower": 397.91083844580777,
+      "upper": 405.9396185760926
+    },
+    {
+      "id": "dns_cache/get_miss",
+      "unit": "ns",
+      "value": 17.499716620144362,
+      "lower": 17.485578294627256,
+      "upper": 17.51787688864513
+    },
+    {
+      "id": "dns_cache/insert",
+      "unit": "ns",
+      "value": 2561.406474747475,
+      "lower": 2547.8805555555555,
+      "upper": 2600.2074074074076
+    },
+    {
+      "id": "dns_filter/check_block/100",
+      "unit": "ns",
+      "value": 58.14585177454767,
+      "lower": 58.102419972441055,
+      "upper": 58.20294780557363
+    },
+    {
+      "id": "dns_filter/check_block/1000",
+      "unit": "ns",
+      "value": 57.50812184757139,
+      "lower": 57.46474336227995,
+      "upper": 57.5609024205369
+    },
+    {
+      "id": "dns_filter/check_block/10000",
+      "unit": "ns",
+      "value": 62.03940378635267,
+      "lower": 61.94073353094722,
+      "upper": 62.081682244482984
+    },
+    {
+      "id": "dns_filter/check_pass/100",
+      "unit": "ns",
+      "value": 100.61304333961488,
+      "lower": 100.50839661237464,
+      "upper": 100.66704761002178
+    },
+    {
+      "id": "dns_filter/check_pass/1000",
+      "unit": "ns",
+      "value": 100.61483275115589,
+      "lower": 100.54798560765434,
+      "upper": 100.70995670615989
+    },
+    {
+      "id": "dns_filter/check_pass/10000",
+      "unit": "ns",
+      "value": 100.88721785367788,
+      "lower": 100.76426323705445,
+      "upper": 100.97669059985742
+    },
+    {
+      "id": "dns_filter/check_uncanonical",
+      "unit": "ns",
+      "value": 111.604300180018,
+      "lower": 111.38651996778626,
+      "upper": 112.08583670867087
+    },
+    {
+      "id": "dns_filter/parse_line",
+      "unit": "ns",
+      "value": 98.08504876197472,
+      "lower": 97.89445752197608,
+      "upper": 98.32179306595498
+    },
+    {
+      "id": "dns_filter/profile_check_pass",
+      "unit": "ns",
+      "value": 434.71124814684765,
+      "lower": 434.0091748649691,
+      "upper": 435.7576370419622
+    },
+    {
+      "id": "dns_log_sink/row_to_event",
+      "unit": "ns",
+      "value": 63.36551888153324,
+      "lower": 63.22351897853978,
+      "upper": 63.693240681715515
+    },
+    {
+      "id": "dns_message/encode_response",
+      "unit": "ns",
+      "value": 331.210916140836,
+      "lower": 331.0669900922491,
+      "upper": 331.31615140151405
+    },
+    {
+      "id": "dns_message/parse_query",
+      "unit": "ns",
+      "value": 163.9086972354675,
+      "lower": 163.7877073903711,
+      "upper": 164.08367035729304
+    },
+    {
+      "id": "dns_resolution/authoritative",
+      "unit": "ns",
+      "value": 1738.334829443447,
+      "lower": 1734.9285921121214,
+      "upper": 1739.4302064631956
+    },
+    {
+      "id": "dns_resolution/blocked",
+      "unit": "ns",
+      "value": 1327.0828844360326,
+      "lower": 1324.0097592332866,
+      "upper": 1331.0469208211143
+    },
+    {
+      "id": "dns_resolution/cache_hit",
+      "unit": "ns",
+      "value": 1044.6930584672723,
+      "lower": 1041.1000926332213,
+      "upper": 1048.303385744235
+    },
+    {
+      "id": "dns_resolution/cache_miss",
+      "unit": "ns",
+      "value": 203694.525997426,
+      "lower": 200627.86172839507,
+      "upper": 206310.53125
+    },
+    {
+      "id": "dns_resolution/rewrite",
+      "unit": "ns",
+      "value": 1935.1219904189284,
+      "lower": 1933.4418139281668,
+      "upper": 1936.6820462642381
+    }
+  ]
+}
