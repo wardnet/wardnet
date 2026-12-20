@@ -179,7 +179,7 @@ async fn collection_loop(
         })
         .ok();
 
-    let has_temp_sensors = components.as_ref().is_some_and(|c| !c.list().is_empty());
+    let has_temp_sensors = components.as_ref().is_some_and(|c| !c.is_empty());
     if !has_temp_sensors && instruments.temperature.is_some() {
         tracing::info!("no temperature sensors found, skipping system.temperature metric");
     }
@@ -227,14 +227,14 @@ async fn collection_loop(
                 gauge.record(
                     data.total_received(),
                     &[
-                        KeyValue::new("interface", name.clone()),
+                        KeyValue::new("interface", name.to_string_lossy().into_owned()),
                         KeyValue::new("direction", "rx"),
                     ],
                 );
                 gauge.record(
                     data.total_transmitted(),
                     &[
-                        KeyValue::new("interface", name.clone()),
+                        KeyValue::new("interface", name.to_string_lossy().into_owned()),
                         KeyValue::new("direction", "tx"),
                     ],
                 );
