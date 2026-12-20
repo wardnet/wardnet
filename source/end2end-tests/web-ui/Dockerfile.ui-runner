@@ -17,8 +17,12 @@
 # together.
 FROM mcr.microsoft.com/playwright:v1.66.0-jammy@sha256:41b22a30d6840075a1293dca2774c05b79d3fa3449459b3797c655e1c72f8904
 
-# The image's Node (26) no longer bundles corepack, so install it first.
-RUN npm install -g corepack@0.37.0 && corepack enable
+# The image's Node (26) no longer bundles corepack, so install it first. The
+# image's own yarn classic shims occupy the paths corepack links its yarn into,
+# and npm refuses to overwrite them, so they go first.
+RUN rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg \
+ && npm install -g corepack@0.37.0 \
+ && corepack enable
 
 WORKDIR /work/source/end2end-tests/web-ui
 
