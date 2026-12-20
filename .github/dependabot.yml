@@ -157,6 +157,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 25
+    # gt pins the actions in these workflows itself and ships bumps in its
+    # releases, so a Dependabot bump here would only be drift.
+    exclude-paths:
+      - ".github/workflows/dependabot-auto-merge.yml"
     # Grouped dependencies share a single PR. A group exists when its members
     # must move together: landing one alone breaks the default branch, and the
     # sibling PR then fails that same broken check — so auto-merge cannot

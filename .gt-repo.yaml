@@ -15,7 +15,7 @@
 # this file stops tracking gt, which is why sync removes the ones that merely
 # restate it. Run 'gt repo config' to see the resolved spec, defaults included.
 
-gt_version: 1.6.0
+gt_version: 5.1.0
 dependabot:
   - ecosystem: cargo
     directory: /source/daemon
@@ -93,7 +93,12 @@ dependabot:
     directory: /source/end2end-tests/web-ui
     note: |
       Standalone package with its own yarn.lock, same as the daemon suite above.
-bulwark:
+dependabot_auto_merge:
+  enabled: true
+gt_bot_app:
+  client_id: Iv23liDpSHJ19WScANhT
+  id: 4937364
+lydite:
   enabled: false
 pipeline:
   ci:
