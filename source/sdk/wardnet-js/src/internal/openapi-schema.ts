@@ -2289,11 +2289,11 @@ export interface components {
         /** @description Request body for POST /api/setup/advance. */
         AdvanceWizardRequest: {
             to_step: components["schemas"]["WizardStep"];
-            wizard_mode?: null | components["schemas"]["WizardMode"];
+            wizard_mode?: components["schemas"]["WizardMode"] | null;
         };
         /** @description Response for POST /api/setup/advance. */
         AdvanceWizardResponse: {
-            wizard_mode?: null | components["schemas"]["WizardMode"];
+            wizard_mode?: components["schemas"]["WizardMode"] | null;
             wizard_step: components["schemas"]["WizardStep"];
         };
         /**
@@ -2658,7 +2658,7 @@ export interface components {
             isolation_stance: components["schemas"]["ZoneStance"];
             member_isolation: boolean;
             name: string;
-            subnet?: null | components["schemas"]["ZoneSubnet"];
+            subnet?: components["schemas"]["ZoneSubnet"] | null;
         };
         /** @description Response for POST /api/network/zones. */
         CreateNetworkZoneResponse: {
@@ -2720,7 +2720,7 @@ export interface components {
             provider?: string | null;
             /** @description Human-readable name of the server resolved at creation time. */
             resolved_server_name?: string | null;
-            server_selector?: null | components["schemas"]["BestServerSelector"];
+            server_selector?: components["schemas"]["BestServerSelector"] | null;
         };
         /** @description Response for POST /api/tunnels. */
         CreateTunnelResponse: {
@@ -2861,7 +2861,7 @@ export interface components {
          *     `pending`.
          */
         DecideAccessRequestRequest: {
-            approval?: null | components["schemas"]["ApprovalParams"];
+            approval?: components["schemas"]["ApprovalParams"] | null;
             status: components["schemas"]["AccessRequestStatus"];
         };
         /** @description Response for DELETE /api/dns/allowlist/{id}. */
@@ -2964,7 +2964,7 @@ export interface components {
              */
             managed: boolean;
             manufacturer?: string | null;
-            manufacturer_source?: null | components["schemas"]["ManufacturerSource"];
+            manufacturer_source?: components["schemas"]["ManufacturerSource"] | null;
             name?: string | null;
             /**
              * Format: uuid
@@ -3024,7 +3024,7 @@ export interface components {
         DeviceConnectionMode: "lan" | "remote";
         /** @description Response for GET /api/devices/:id (admin). */
         DeviceDetailResponse: {
-            current_rule?: null | components["schemas"]["RoutingTarget"];
+            current_rule?: components["schemas"]["RoutingTarget"] | null;
             device: components["schemas"]["DeviceWithStatus"];
             /**
              * @description Identification signals observed for this device, most recent first
@@ -3054,15 +3054,15 @@ export interface components {
             admin_locked: boolean;
             /** @description Available tunnels for self-service routing selection. */
             available_tunnels: components["schemas"]["TunnelSummary"][];
-            current_rule?: null | components["schemas"]["RoutingTarget"];
-            device?: null | components["schemas"]["Device"];
+            current_rule?: components["schemas"]["RoutingTarget"] | null;
+            device?: components["schemas"]["Device"] | null;
             /**
              * @description Routing profiles assigned to the caller device, in priority order.
              *     Read-only — a device-keyed caller cannot manage profiles. Empty when
              *     none are assigned.
              */
             routing_profiles?: components["schemas"]["RoutingProfileSummary"][];
-            zone?: null | components["schemas"]["ZoneSummary"];
+            zone?: components["schemas"]["ZoneSummary"] | null;
         };
         /**
          * @description Response for POST /api/devices/:id/identify (admin, issue #1116).
@@ -3136,7 +3136,7 @@ export interface components {
          *     `Some(RoutingTarget::Default)` is an explicit persisted default choice.
          */
         DeviceWithStatus: components["schemas"]["Device"] & {
-            current_rule?: null | components["schemas"]["RoutingTarget"];
+            current_rule?: components["schemas"]["RoutingTarget"] | null;
             dhcp_status: components["schemas"]["DhcpStatus"];
         };
         /**
@@ -4112,7 +4112,7 @@ export interface components {
             member_isolation: boolean;
             name: string;
             provenance: components["schemas"]["ZoneProvenance"];
-            subnet?: null | components["schemas"]["ZoneSubnet"];
+            subnet?: components["schemas"]["ZoneSubnet"] | null;
             /** Format: date-time */
             updated_at: string;
         };
@@ -4598,7 +4598,7 @@ export interface components {
              *     boolean they understand.
              */
             setup_completed: boolean;
-            wizard_mode?: null | components["schemas"]["WizardMode"];
+            wizard_mode?: components["schemas"]["WizardMode"] | null;
             wizard_step: components["schemas"]["WizardStep"];
         };
         /**
@@ -4741,7 +4741,7 @@ export interface components {
             provider?: string | null;
             /** @description Human-readable name of the last resolved server (e.g. "United States #8395"). */
             resolved_server_name?: string | null;
-            server_selector?: null | components["schemas"]["BestServerSelector"];
+            server_selector?: components["schemas"]["BestServerSelector"] | null;
             status: components["schemas"]["TunnelStatus"];
         };
         /** @description Response for GET /api/tunnels/{id}. */
@@ -4885,7 +4885,7 @@ export interface components {
         /** @description Request body for PUT /api/update/config. */
         UpdateConfigRequest: {
             auto_update_enabled?: boolean | null;
-            channel?: null | components["schemas"]["UpdateChannel"];
+            channel?: components["schemas"]["UpdateChannel"] | null;
         };
         /** @description Response for PUT /api/update/config. */
         UpdateConfigResponse: {
@@ -4905,9 +4905,9 @@ export interface components {
         UpdateDeviceRequest: {
             /** @description Whether to lock routing changes for this device. */
             admin_locked?: boolean | null;
-            device_type?: null | components["schemas"]["DeviceType"];
+            device_type?: components["schemas"]["DeviceType"] | null;
             name?: string | null;
-            routing_target?: null | components["schemas"]["RoutingTarget"];
+            routing_target?: components["schemas"]["RoutingTarget"] | null;
         };
         /** @description Request body for PUT /api/dhcp/config. */
         UpdateDhcpConfigRequest: {
@@ -4934,14 +4934,14 @@ export interface components {
              * @description Wall-clock ceiling on a whole forwarded query, in milliseconds.
              */
             forward_deadline_ms?: number | null;
-            forwarder_selection_mode?: null | components["schemas"]["ForwarderSelectionMode"];
+            forwarder_selection_mode?: components["schemas"]["ForwarderSelectionMode"] | null;
             query_log_enabled?: boolean | null;
             /** Format: int32 */
             query_log_retention_days?: number | null;
             /** Format: int32 */
             rate_limit_per_second?: number | null;
             rebinding_protection?: boolean | null;
-            resolution_mode?: null | components["schemas"]["DnsResolutionMode"];
+            resolution_mode?: components["schemas"]["DnsResolutionMode"] | null;
             /**
              * @description The chosen single upstream's `address`. Only consulted when the
              *     resulting mode is `single`; ignored (and forced clear) in the other
@@ -4977,7 +4977,7 @@ export interface components {
         UpdateDomainRoutingRuleRequest: {
             enabled?: boolean | null;
             pattern?: string | null;
-            target?: null | components["schemas"]["DomainRoutingTarget"];
+            target?: components["schemas"]["DomainRoutingTarget"] | null;
         };
         /** @description Response for PUT /api/routing/rules/{id}. */
         UpdateDomainRoutingRuleResponse: {
@@ -5040,10 +5040,10 @@ export interface components {
             allowed_targets?: components["schemas"]["AllowedTargetKind"][] | null;
             is_default?: boolean | null;
             is_default_for_new?: boolean | null;
-            isolation_stance?: null | components["schemas"]["ZoneStance"];
+            isolation_stance?: components["schemas"]["ZoneStance"] | null;
             member_isolation?: boolean | null;
             name?: string | null;
-            subnet?: null | components["schemas"]["ZoneSubnet"];
+            subnet?: components["schemas"]["ZoneSubnet"] | null;
         };
         /** @description Response for PUT /api/network/zones/{id}. */
         UpdateNetworkZoneResponse: {
@@ -5075,7 +5075,7 @@ export interface components {
         UpdateRecordRequest: {
             domain?: string | null;
             enabled?: boolean | null;
-            record_type?: null | components["schemas"]["DnsRecordType"];
+            record_type?: components["schemas"]["DnsRecordType"] | null;
             /** Format: int32 */
             ttl?: number | null;
             value?: string | null;
@@ -5181,9 +5181,9 @@ export interface components {
          */
         UpdateZoneExceptionRequest: {
             bidirectional?: boolean | null;
-            from?: null | components["schemas"]["ExceptionEndpoint"];
-            service?: null | components["schemas"]["ServiceSpec"];
-            to?: null | components["schemas"]["ExceptionEndpoint"];
+            from?: components["schemas"]["ExceptionEndpoint"] | null;
+            service?: components["schemas"]["ServiceSpec"] | null;
+            to?: components["schemas"]["ExceptionEndpoint"] | null;
         };
         /** @description Response for PUT /api/network/zones/exceptions/{id}. */
         UpdateZoneExceptionResponse: {
@@ -5393,7 +5393,7 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description Optional status filter (`pending` | `approved` | `rejected`). */
-                status?: null | components["schemas"]["AccessRequestStatus"];
+                status?: components["schemas"]["AccessRequestStatus"] | null;
             };
             header?: never;
             path?: never;
@@ -5561,7 +5561,7 @@ export interface operations {
                 /** @description Maximum rows, clamped to 1..=200. Defaults to 50. */
                 limit?: number | null;
                 /** @description Which anomalies to return. Defaults to `open`. */
-                status?: null | components["schemas"]["AnomalyQueryStatus"];
+                status?: components["schemas"]["AnomalyQueryStatus"] | null;
                 /**
                  * @description Restrict to anomalies about one entity — how a per-entity surface asks
                  *     "what is currently wrong with *this*".
@@ -11903,7 +11903,7 @@ export interface operations {
                 device_id?: string | null;
                 domain?: string | null;
                 limit?: number | null;
-                result?: null | components["schemas"]["DnsQueryResult"];
+                result?: components["schemas"]["DnsQueryResult"] | null;
             };
             header?: never;
             path?: never;
