@@ -201,10 +201,14 @@ impl rustls::client::danger::ServerCertVerifier for AcceptAnyCert {
 /// Open a TLS connection to `addr` presenting `sni`. No ALPN — exactly what
 /// Android's Private DNS client sends.
 async fn dot_connect(addr: SocketAddr, sni: &str) -> tokio_rustls::client::TlsStream<TcpStream> {
-    let config = rustls::ClientConfig::builder()
-        .dangerous()
-        .with_custom_certificate_verifier(Arc::new(AcceptAnyCert))
-        .with_no_client_auth();
+    let config = rustls::ClientConfig::builder_with_provider(Arc::new(
+        rustls::crypto::aws_lc_rs::default_provider(),
+    ))
+    .with_safe_default_protocol_versions()
+    .expect("default protocol versions")
+    .dangerous()
+    .with_custom_certificate_verifier(Arc::new(AcceptAnyCert))
+    .with_no_client_auth();
     let connector = tokio_rustls::TlsConnector::from(Arc::new(config));
     let tcp = TcpStream::connect(addr).await.expect("tcp connect");
     let name = ServerName::try_from(sni.to_owned()).expect("server name");
