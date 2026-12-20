@@ -433,7 +433,7 @@ Unauthenticated endpoints (`GET /v1/health`, `GET /v1/register/challenge`, `POST
 A **three-layer** recovery model. `Restart=always` only catches a daemon that
 *exits*; a livelocked or deadlocked daemon keeps systemd happy and never
 recovers. The layers escalate from "report" to "restart the service" to "reboot
-the host". See [0014-watchdog-and-health.md](../docs/adr/0014-watchdog-and-health.md).
+the host". See [0014-watchdog-and-health.md](../adr/0014-watchdog-and-health.md).
 
 ### Layer 1 — `HealthMonitor` (`wardnetd-services/src/health/`)
 
@@ -493,7 +493,7 @@ recently" — the wrong question for anything that alerts.
 
 ### The catalog and the registry
 
-[`AnomalyType`](../source/daemon/crates/wardnet-common/src/anomaly.rs) is a
+[`AnomalyType`](../../source/daemon/crates/wardnet-common/src/anomaly.rs) is a
 hardcoded catalog; each entry carries its severity, component, remediation
 hint, and coarse landing page as `const fn` accessors. Those are **derived, not
 stored**, so a reworded hint applies retroactively.
@@ -552,8 +552,8 @@ is no `tunnels.last_error`, and why `GET /api/anomalies` filters by
 Phase 1 / CI-2 of epic #244. Turns a device's [`NetworkZone`] into nftables
 rules so a zone bites on a flat shared subnet, live-reloaded with no restart.
 Design rationale, verdict choices, and the default-policy caveat are in
-[`docs/adr/0019-network-zone-enforcement.md`](../docs/adr/0019-network-zone-enforcement.md);
-domain terms in [`CONTEXT.md`](../CONTEXT.md) ("Zone packet enforcement").
+[`docs/adr/0019-network-zone-enforcement.md`](../adr/0019-network-zone-enforcement.md);
+domain terms in [`CONTEXT.md`](../../CONTEXT.md) ("Zone packet enforcement").
 
 ### Shape
 
@@ -621,7 +621,7 @@ valid first-ever signal (it also fires on every reconnect).
 
 ## Managed devices + retention subsystem (issue #1181)
 
-See [ADR 0032](../docs/adr/0032-managed-devices-and-retention.md) for the
+See [ADR 0032](../adr/0032-managed-devices-and-retention.md) for the
 reasoning; this is the shape.
 
 `devices.managed` is an explicit, latching column — **never** derived from

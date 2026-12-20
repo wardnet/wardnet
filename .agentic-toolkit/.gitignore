@@ -1,0 +1,2 @@
+# Locked afresh in each checkout, so it is never committed.
+/lock.yaml

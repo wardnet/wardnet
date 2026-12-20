@@ -1,7 +1,7 @@
 # Auth model
 
 The authoritative design rationale is
-[ADR-0031](../docs/adr/0031-household-identity.md). This file is the
+[ADR-0031](../../../docs/adr/0031-household-identity.md). This file is the
 working reference: what the principals are, and what you must do in
 every service method.
 
