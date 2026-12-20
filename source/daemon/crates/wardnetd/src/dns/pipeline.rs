@@ -1906,7 +1906,9 @@ fn make_rdata(
                 .map_err(|e| anyhow::anyhow!("invalid CNAME target {value:?}: {e}"))?;
             Ok(RData::CNAME(CNAME(target)))
         }
-        DnsRecordType::Txt => Ok(RData::TXT(TXT::new(vec![value.to_owned()]))),
+        DnsRecordType::Txt => TXT::try_from(value.to_owned())
+            .map(RData::TXT)
+            .map_err(|e| anyhow::anyhow!("invalid TXT record value {value:?}: {e}")),
         DnsRecordType::Mx => {
             // Format: "<priority> <exchange>" e.g. "10 mail.example.com"
             let (prio_str, exchange_str) = value.split_once(' ').ok_or_else(|| {
