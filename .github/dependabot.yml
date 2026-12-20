@@ -161,25 +161,6 @@ updates:
     # releases, so a Dependabot bump here would only be drift.
     exclude-paths:
       - ".github/workflows/dependabot-auto-merge.yml"
-    # Grouped dependencies share a single PR. A group exists when its members
-    # must move together: landing one alone breaks the default branch, and the
-    # sibling PR then fails that same broken check — so auto-merge cannot
-    # recover on its own.
-    groups:
-      # codeql-action/init and codeql-action/analyze MUST move in lockstep:
-      # init writes a config file stamped with its own version and analyze
-      # refuses to read one written by a different version, failing with
-      # "Loaded a configuration file for version X, but running version Y".
-      #
-      # Dependabot treats each action path as its own dependency, so without
-      # this group it opens a separate PR per path. The daily auto-merge batch
-      # then lands one of them alone and main goes red — and because the
-      # sibling PR now fails that same broken CodeQL job, auto-merge won't
-      # merge it either, so main stays red until a human intervenes. That
-      # deadlock cost us #991, #1059 and #1069.
-      codeql-action:
-        patterns:
-          - "github/codeql-action*"
 
   - package-ecosystem: "gomod"
     directory: "/source/sdk/wardnet-go"

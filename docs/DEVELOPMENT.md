@@ -294,7 +294,7 @@ serves both pull requests and pushes to `main`; it is rendered by
 hand-edited. It replaced the former `pr.yml` and `ci.yml`, which duplicated
 the same leaf list and had to be kept in lockstep by hand.
 
-The orchestrator calls four stage workflows. Those stage files are *ours* —
+The orchestrator calls three stage workflows. Those stage files are *ours* —
 gt creates them once and never touches them again — and each composes the
 reusable `workflow_call` leaves described below:
 
@@ -302,10 +302,17 @@ reusable `workflow_call` leaves described below:
 |---|---|---|
 | preflight | [`ci-preflight.yml`](../.github/workflows/ci-preflight.yml) | detect-changes + check-version; decides which later stages run |
 | build | [`ci-build.yml`](../.github/workflows/ci-build.yml) | the six build leaves |
-| test | [`ci-test.yml`](../.github/workflows/ci-test.yml) | coverage (which hosts bulwark) |
 | end2end | [`ci-end2end.yml`](../.github/workflows/ci-end2end.yml) | tests-e2e |
 
-`ci-gate` aggregates every stage and is the single required check. Every
+Beside the stages, gt renders a `lydite` job (and `lydite-baseline` on pushes
+to `main`) that runs [lydite](https://github.com/lydite/lydite) over the
+components declared in [`.lydite/components.yml`](../.lydite/components.yml):
+every suite instrumented, coverage gated against the baseline recorded on
+`main`, plus linters, vulnerability, SAST and licence scans. It publishes the
+`lydite/referral` status; a referred pull request is cleared with a
+`/lydite clear` comment, answered by `gt-lydite-clearance.yml`.
+
+`ci-gate` aggregates every stage and lydite, and is the single required check. Every
 `write` scope the pipeline grants is indexed and justified in
 [ci-token-permissions.md](ci-token-permissions.md). Note that
 `end2end` is declared `independent_stages` in the spec: its suite rebuilds the
@@ -318,8 +325,7 @@ The leaves, unchanged by the migration:
 2. `build-daemon` — [reusable leaf](../.github/workflows/build-daemon.yml). Lints, runs `cargo test --workspace`, verifies OpenAPI drift, builds the embedded web UI, cross-compiles `wardnetd` (x86_64 + aarch64) and `wardnetd-mock` (x86_64), uploads tarballs as artifacts.
 3. `build-go` — [reusable leaf](../.github/workflows/build-go.yml). For both Go modules: verifies `go.mod`/`go.sum` are tidy, regenerates the SDK's REST client and fails on drift, then builds, runs `go test -race`, vets, and lints. Also cross-compiles `wctl` for all four released targets, so a broken release surfaces on the PR rather than mid-tag.
 4. `build-site` — [reusable leaf](../.github/workflows/build-site.yml). Lints + type-checks, builds the marketing site, uploads `site-dist`.
-5. `coverage` — [reusable leaf](../.github/workflows/coverage.yml). Generates daemon + site coverage in parallel and performs a single coordinated Codecov upload with the `daemon` / `site` flags.
-6. `tests-e2e` — [reusable leaf](../.github/workflows/tests-e2e.yml). Stub today; consumes daemon + site artifacts.
+5. `tests-e2e` — [reusable leaf](../.github/workflows/tests-e2e.yml). Stub today; consumes daemon + site artifacts.
 
 [`.github/workflows/cubit.yml`](../.github/workflows/cubit.yml) records the performance baseline on pushes to `main`, and can be dispatched on demand. It is deliberately *outside* the gt pipeline: cubit is advisory and must never gate a merge, whereas every stage in the orchestrator is waited on by `ci-gate`.
 
@@ -331,10 +337,6 @@ Fuzzing is handled by two separate workflows driven by cron and the [ClusterFuzz
 
 - [`.github/workflows/fuzzing-scheduled.yml`](../.github/workflows/fuzzing-scheduled.yml) runs every 12 hours in batch mode against the fuzz targets under `source/daemon/fuzz/`, files GitHub Issues on new crashes.
 - [`.github/workflows/fuzzing-maintenance.yml`](../.github/workflows/fuzzing-maintenance.yml) runs weekly for coverage reports + corpus pruning.
-
-[`.github/workflows/security.yml`](../.github/workflows/security.yml) runs `cargo audit` nightly and on dependency changes.
-
-[`.github/workflows/codeql.yml`](../.github/workflows/codeql.yml) runs CodeQL analysis weekly + on PRs.
 
 [`.github/workflows/scorecard.yml`](../.github/workflows/scorecard.yml) runs OpenSSF Scorecard weekly.
 

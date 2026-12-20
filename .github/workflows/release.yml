@@ -5,7 +5,7 @@ name: Release
 # Composes the same leaves as the gt ci-* stages plus release-specific
 # ones. Release does NOT nest the CI orchestrator — its preflight gating
 # (paths-filter) is meaningless on a tag push, and coverage shouldn't
-# run on release (Codecov's patch-coverage is PR-keyed).
+# run on release (lydite's coverage gate is PR-keyed).
 #
 # `workflow_dispatch` is supported for dry runs on non-tag refs: the
 # build + sign paths all run, but `release-daemon` (publish) is gated
@@ -21,7 +21,6 @@ on:
 # the writes it actually needs via its own `permissions:` block —
 # Scorecard's Token-Permissions check rewards this scoping. The
 # write-scoped permissions per leaf are:
-#   - build-daemon  → security-events: write (clippy SARIF upload)
 #   - deploy-site   → pages: write, id-token: write (GH Pages publish)
 #   - release-daemon → contents: write (`gh release create`)
 #   - release-image → packages: write (GHCR push)
@@ -99,7 +98,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      security-events: write
       # build-web reads @wardnet/* from GitHub Packages.
       packages: read
     uses: ./.github/workflows/build-daemon.yml
