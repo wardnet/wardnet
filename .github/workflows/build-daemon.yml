@@ -49,8 +49,7 @@ on:
 
 # Explicit scopes (not read-all) so this leaf's workflow-level stays a
 # subset of the caller's workflow-level — GitHub's reusable-workflow
-# permission rules reject leaf > caller. `check-daemon` escalates to
-# `security-events: write` via its own job-level block.
+# permission rules reject leaf > caller.
 permissions:
   contents: read
   # The build-web job installs the web apps, which pull
@@ -70,8 +69,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      # Upload clippy SARIF to Code Scanning.
-      security-events: write
       actions: read
       contents: read
     steps:
@@ -89,35 +86,8 @@ jobs:
           # two lineages held two ~900MB copies of the same dependency build.
           shared-key: daemon-debug
 
-      - name: Install clippy SARIF tooling
-        uses: taiki-e/install-action@1ed6d7be6168f6c9046541087ff549b6bc581fdf # v2
-        with:
-          tool: clippy-sarif,sarif-fmt
-
       - name: Check
-        # SARIF_OUT flips `make check-daemon` into piping clippy output
-        # through clippy-sarif — single clippy run, SARIF as by-product.
-        run: make check-daemon SARIF_OUT=rust-clippy-results.sarif
-
-      - name: Upload clippy findings to Code Scanning
-        # Upload even if Check failed (captures the warnings that caused
-        # the failure) — but only when SARIF was actually written. If
-        # cargo fmt --check fails (runs before clippy), no SARIF exists;
-        # hashFiles evaluates to empty and the upload is skipped.
-        #
-        # `category` is pinned explicitly so a push to main and
-        # a pull request publish under the same identifier.
-        # Without this, upload-sarif derives the category from the
-        # caller workflow path, and code-scanning flags PRs with
-        # "1 configuration not found" because the PR's category has no
-        # counterpart in main's baseline — which surfaces as a NEUTRAL
-        # conclusion and blocks merges under the `code_quality` rule.
-        if: always() && hashFiles('rust-clippy-results.sarif') != ''
-        uses: github/codeql-action/upload-sarif@db488ddef3bf6cb639b32c2e9a7c0a7ea8271d28 # v4
-        with:
-          sarif_file: rust-clippy-results.sarif
-          category: rust-clippy
-          wait-for-processing: true
+        run: make check-daemon
 
   check-openapi:
     name: Check OpenAPI drift

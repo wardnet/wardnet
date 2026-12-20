@@ -52,16 +52,9 @@ jobs:
     name: Build Daemon
     needs: detect
     if: needs.detect.outputs.daemon == 'true' || needs.detect.outputs.ci == 'true'
-    # build-daemon.yml's `check-daemon` job uploads clippy SARIF to Code
-    # Scanning — it needs `security-events: write` granted by the caller. That
-    # reaches here from pipeline.ci.stage_permissions.build in .gt-repo.yaml,
-    # because a called workflow can only narrow what it is given. Without it
-    # the upload does not fail the job; it silently stops publishing, which is
-    # why it is granted rather than dropped.
     permissions:
       contents: read
       actions: read
-      security-events: write
       # build-web reads @wardnet/* from GitHub Packages.
       packages: read
     uses: ./.github/workflows/build-daemon.yml

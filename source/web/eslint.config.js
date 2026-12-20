@@ -21,7 +21,7 @@ export default tseslint.config(
       security,
     },
     rules: {
-      // eslint-plugin-security, the same ruleset bulwark enforces in CI. Kept
+      // eslint-plugin-security. CI's lydite scan covers the same ground with Semgrep. Kept
       // here too so a finding surfaces in `yarn lint` while you're writing the
       // code, not for the first time in CI — and so the
       // `eslint-disable-next-line security/...` comments that record reviewed

@@ -12,9 +12,8 @@ name: Build Site
 # deploy (PR, CI-on-main), and keeps deploy-site.yml strictly about
 # shipping to Pages.
 #
-# Site coverage lives in coverage.yml, NOT here — Codecov expects a
-# single coordinated upload per PR, and splitting across leaves
-# produces dueling PR comments.
+# Site unit tests and coverage run in lydite (the `marketing-site`
+# component in .lydite/components.yml), NOT here.
 
 on:
   workflow_call:
@@ -66,8 +65,8 @@ jobs:
           cache-dependency-path: source/yarn.lock
 
       # Run type-check + format:check only. The site unit tests run in
-      # coverage.yml with instrumentation; running them here too would
-      # be duplicated work.
+      # lydite with instrumentation; running them here too would be
+      # duplicated work.
       - name: Install deps
         run: cd source/marketing-site && yarn install --immutable
 
