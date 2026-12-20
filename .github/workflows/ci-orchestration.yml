@@ -12,7 +12,7 @@
 # this one a few at a time, so the two coexist for a long while. Two workflows
 # sharing a display name make the Actions list ambiguous and every check read
 # as "CI / …" from one of two places. The `gt ` prefix matches the reusable
-# workflows this calls — gt attest, gt bulwark, gt sync.
+# workflows this calls — gt attest, gt lydite, gt sync.
 name: gt CI
 
 on:
@@ -24,13 +24,19 @@ on:
   # On the default branch an already-validated tree skips every stage.
   push:
     branches: [main]
+  # gt applies no merge queue — branch protection holds every pull request to
+  # its base by requiring it to be up to date, and `gt repo settings apply`
+  # removes a merge_queue rule from the ruleset it owns. The trigger is
+  # rendered anyway so a queue somebody adds between applies still gets its
+  # required check reported for each entry, rather than waiting on a check
+  # nothing runs. With no queue on the branch it never fires.
+  merge_group:
   workflow_dispatch:
 
-# Superseded pushes to the same PR are cancelled; runs on the default branch and
-# in a merge queue are not. Cancelling a PR run costs nothing — a newer commit
-# is about to be validated anyway — whereas cancelling a default-branch run
-# discards the attestation it was about to record, and cancelling a queued
-# merge would drop it from the queue.
+# Superseded pushes to the same PR are cancelled; every other run is not.
+# Cancelling a PR run costs nothing — a newer commit is about to be validated
+# anyway — whereas cancelling a default-branch run discards the attestation it
+# was about to record.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -42,7 +48,7 @@ jobs:
   # Reports whether this exact tree already passed the gate, so a push that
   # merely squashed an already-validated PR does not run everything again.
   attest:
-    uses: pedromvgomes/gt/.github/workflows/reusable-attest.yml@v1
+    uses: pedromvgomes/gt/.github/workflows/reusable-attest.yml@v5
     # A called workflow may only narrow these. Granting less than
     # reusable-attest declares fails the run at parse time, before any job
     # starts — so ci-gate never reports and every PR blocks.
@@ -154,7 +160,7 @@ jobs:
   conventional-commits:
     needs: [attest]
     if: needs.attest.outputs.validated != 'true'
-    uses: pedromvgomes/gt/.github/workflows/reusable-conventional-commits.yml@v1
+    uses: pedromvgomes/gt/.github/workflows/reusable-conventional-commits.yml@v5
     permissions:
       contents: read
       pull-requests: read
@@ -162,7 +168,7 @@ jobs:
   governance:
     needs: [attest]
     if: needs.attest.outputs.validated != 'true'
-    uses: pedromvgomes/gt/.github/workflows/reusable-governance.yml@v1
+    uses: pedromvgomes/gt/.github/workflows/reusable-governance.yml@v5
 
   # The single required check. `if: always()` so it still reports when a stage
   # was skipped, and a skipped stage passes — that is the point of preflight.
