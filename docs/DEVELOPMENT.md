@@ -344,10 +344,14 @@ Shared setup steps live in composite actions under [`.github/actions/`](../.gith
 
 AI coding agents (Claude Code, Codex, Copilot) have detailed instructions in:
 
-- [`CLAUDE.md`](../CLAUDE.md) — Claude-specific project instructions
-- [`AGENTS.md`](../AGENTS.md) — universal conventions all agents follow
+- [`.agentic-toolkit/repo.md`](../.agentic-toolkit/repo.md) — the project index every agent reads
+- [`.agentic-toolkit/definitions/rules/`](../.agentic-toolkit/definitions/rules/) — the conventions every change is held to
+- [`docs/agents/`](agents/) — the architecture and reference docs the index points at
 
-Keep both up to date when the project structure or conventions change.
+`agtk sync` renders these (with the shared stacks the manifest composes) into
+the gitignored `CLAUDE.md`, `AGENTS.md`, `.claude/` and `.agents/`. Edit the
+sources, never the rendered files, and keep them up to date when the project
+structure or conventions change.
 
 ## License
 

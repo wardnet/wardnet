@@ -64,13 +64,17 @@ source/sdk/wardnet-js/dist/
 .DS_Store
 .vscode/
 .idea/
-# Agentic-toolkit generated outputs — synced from .agents/ (+ the extended
-# stacks) on every toolkit sync. The sources are committed; these regenerate,
-# so they are never committed. Anchored to the repo root so intentionally
-# tracked CLAUDE.md/AGENTS.md files in subdirectories are unaffected.
+# Agentic toolkit generated config — rendered from .agentic-toolkit/ (+ the
+# composed stacks) on every `agtk sync`. The sources are committed; these
+# regenerate, so they are never committed. Anchored to the repo root so
+# intentionally tracked CLAUDE.md/AGENTS.md files in subdirectories are
+# unaffected. The lockfile is ignored by .agentic-toolkit/.gitignore.
 /.claude/
 /CLAUDE.md
 /.mcp.json
+/.codex/
+/AGENTS.md
+/.agents/
 .wardnet-local/
 .target-linux/
 .design-sync/sb-reference/
@@ -80,12 +84,6 @@ source/sdk/wardnet-js/dist/
 .ds-sync/
 ds-bundle/
 
-
-# files and folders managed by agentic toolkit 
-.claude
-.mcp.json
-CLAUDE.md
-.agentic-toolkit.lock.yaml
 
 # scratch screenshots used when refreshing the docs/blog images
 .shots-tmp/

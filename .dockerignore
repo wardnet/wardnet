@@ -16,8 +16,10 @@ source/end2end-tests/
 .github/
 
 # Editor / dev tool noise.
+.agentic-toolkit/
 .agents/
 .claude/
+.codex/
 .vscode/
 .idea/
 brand/
