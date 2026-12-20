@@ -25,10 +25,10 @@
             "schema": {
               "oneOf": [
                 {
-                  "type": "null"
+                  "$ref": "#/components/schemas/AccessRequestStatus"
                 },
                 {
-                  "$ref": "#/components/schemas/AccessRequestStatus"
+                  "type": "null"
                 }
               ]
             }
@@ -353,10 +353,10 @@
             "schema": {
               "oneOf": [
                 {
-                  "type": "null"
+                  "$ref": "#/components/schemas/AnomalyQueryStatus"
                 },
                 {
-                  "$ref": "#/components/schemas/AnomalyQueryStatus"
+                  "type": "null"
                 }
               ]
             }
@@ -12620,10 +12620,10 @@
             "schema": {
               "oneOf": [
                 {
-                  "type": "null"
+                  "$ref": "#/components/schemas/DnsQueryResult"
                 },
                 {
-                  "$ref": "#/components/schemas/DnsQueryResult"
+                  "type": "null"
                 }
               ]
             }
@@ -24762,11 +24762,11 @@
           "wizard_mode": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/WizardMode",
                 "description": "Set when transitioning into [`WizardStep::Dhcp`] so the daemon\nknows which onboarding branch to take."
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -24782,10 +24782,10 @@
           "wizard_mode": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/WizardMode"
               },
               {
-                "$ref": "#/components/schemas/WizardMode"
+                "type": "null"
               }
             ]
           },
@@ -25609,10 +25609,10 @@
           "subnet": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/ZoneSubnet"
               },
               {
-                "$ref": "#/components/schemas/ZoneSubnet"
+                "type": "null"
               }
             ]
           }
@@ -25795,11 +25795,11 @@
           "server_selector": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/BestServerSelector",
                 "description": "Set when the tunnel was created via country-scoped auto-select."
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -26156,11 +26156,11 @@
           "approval": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/ApprovalParams",
                 "description": "Kind-specific approval parameters. Ignored when rejecting."
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -26407,11 +26407,11 @@
           "manufacturer_source": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/ManufacturerSource",
                 "description": "Provenance of `manufacturer`. `None` exactly when `manufacturer` is\n`None`."
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -26520,10 +26520,10 @@
           "current_rule": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/RoutingTarget"
               },
               {
-                "$ref": "#/components/schemas/RoutingTarget"
+                "type": "null"
               }
             ]
           },
@@ -26591,20 +26591,20 @@
           "current_rule": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/RoutingTarget"
               },
               {
-                "$ref": "#/components/schemas/RoutingTarget"
+                "type": "null"
               }
             ]
           },
           "device": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/Device"
               },
               {
-                "$ref": "#/components/schemas/Device"
+                "type": "null"
               }
             ]
           },
@@ -26618,11 +26618,11 @@
           "zone": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/ZoneSummary",
                 "description": "The caller device's Network Zone, resolved server-side for the\nread-only zone display. `None` if the device or its zone can't be\nresolved."
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -26729,10 +26729,10 @@
               "current_rule": {
                 "oneOf": [
                   {
-                    "type": "null"
+                    "$ref": "#/components/schemas/RoutingTarget"
                   },
                   {
-                    "$ref": "#/components/schemas/RoutingTarget"
+                    "type": "null"
                   }
                 ]
               },
@@ -28839,11 +28839,11 @@
           "subnet": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/ZoneSubnet",
                 "description": "Per-zone subnet (CI-3 #737). None for all seeds."
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -29909,11 +29909,11 @@
           "wizard_mode": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/WizardMode",
                 "description": "`None` until step 3 picks a branch."
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -30267,11 +30267,11 @@
           "server_selector": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/BestServerSelector",
                 "description": "Set when the tunnel was created via country-scoped auto-select (\"best server\").\n`None` for specific-server or manually imported tunnels."
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -30544,10 +30544,10 @@
           "channel": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/UpdateChannel"
               },
               {
-                "$ref": "#/components/schemas/UpdateChannel"
+                "type": "null"
               }
             ]
           }
@@ -30615,10 +30615,10 @@
           "device_type": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/DeviceType"
               },
               {
-                "$ref": "#/components/schemas/DeviceType"
+                "type": "null"
               }
             ]
           },
@@ -30631,11 +30631,11 @@
           "routing_target": {
             "oneOf": [
               {
-                "type": "null"
-              },
-              {
                 "$ref": "#/components/schemas/RoutingTarget",
                 "description": "Routing target to set for this device (admin bypasses lock check)."
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -30732,10 +30732,10 @@
           "forwarder_selection_mode": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/ForwarderSelectionMode"
               },
               {
-                "$ref": "#/components/schemas/ForwarderSelectionMode"
+                "type": "null"
               }
             ]
           },
@@ -30770,10 +30770,10 @@
           "resolution_mode": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/DnsResolutionMode"
               },
               {
-                "$ref": "#/components/schemas/DnsResolutionMode"
+                "type": "null"
               }
             ]
           },
@@ -30854,10 +30854,10 @@
           "target": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/DomainRoutingTarget"
               },
               {
-                "$ref": "#/components/schemas/DomainRoutingTarget"
+                "type": "null"
               }
             ]
           }
@@ -31065,10 +31065,10 @@
           "isolation_stance": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/ZoneStance"
               },
               {
-                "$ref": "#/components/schemas/ZoneStance"
+                "type": "null"
               }
             ]
           },
@@ -31087,10 +31087,10 @@
           "subnet": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/ZoneSubnet"
               },
               {
-                "$ref": "#/components/schemas/ZoneSubnet"
+                "type": "null"
               }
             ]
           }
@@ -31162,10 +31162,10 @@
           "record_type": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/DnsRecordType"
               },
               {
-                "$ref": "#/components/schemas/DnsRecordType"
+                "type": "null"
               }
             ]
           },
@@ -31375,30 +31375,30 @@
           "from": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/ExceptionEndpoint"
               },
               {
-                "$ref": "#/components/schemas/ExceptionEndpoint"
+                "type": "null"
               }
             ]
           },
           "service": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/ServiceSpec"
               },
               {
-                "$ref": "#/components/schemas/ServiceSpec"
+                "type": "null"
               }
             ]
           },
           "to": {
             "oneOf": [
               {
-                "type": "null"
+                "$ref": "#/components/schemas/ExceptionEndpoint"
               },
               {
-                "$ref": "#/components/schemas/ExceptionEndpoint"
+                "type": "null"
               }
             ]
           }
