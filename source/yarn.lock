@@ -5490,7 +5490,7 @@ __metadata:
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-plugin-react-refresh: "npm:0.5.5"
     eslint-plugin-security: "npm:4.0.1"
-    globals: "npm:17.11.0"
+    globals: "npm:17.15.0"
     jsdom: "npm:30.0.1"
     lucide-react: "npm:1.37.0"
     next-themes: "npm:0.4.6"
@@ -5577,7 +5577,7 @@ __metadata:
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-plugin-react-refresh: "npm:0.5.5"
     eslint-plugin-security: "npm:4.0.1"
-    globals: "npm:17.11.0"
+    globals: "npm:17.15.0"
     jsdom: "npm:30.0.1"
     lucide-react: "npm:1.37.0"
     prettier: "npm:3.9.6"
@@ -5690,7 +5690,7 @@ __metadata:
     eslint-plugin-prettier: "npm:5.5.6"
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-plugin-security: "npm:4.0.1"
-    globals: "npm:17.11.0"
+    globals: "npm:17.15.0"
     jsdom: "npm:30.0.1"
     prettier: "npm:3.9.6"
     qrcode: "npm:1.5.4"
@@ -7510,10 +7510,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:17.11.0":
-  version: 17.11.0
-  resolution: "globals@npm:17.11.0"
-  checksum: 10c0/5e1be3d816e04d4d0d01b1cdd40e46b5fb6b5e9f15aece9a5919b060e0fb1b3f1b9e7327dce97ef19e05513a6d65872e0834999ddea251557556dddd0f5fde30
+"globals@npm:17.15.0":
+  version: 17.15.0
+  resolution: "globals@npm:17.15.0"
+  checksum: 10c0/c1999d652518ee87f669ca409cfa136be56eba954a5a88be76c4612bd6aa482746c50a67389904da05e20ca00fe432233989c91fb7724fff3ac26ba4e06eb20e
   languageName: node
   linkType: hard
 
