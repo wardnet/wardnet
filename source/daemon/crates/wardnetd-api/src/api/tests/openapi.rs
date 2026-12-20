@@ -15,6 +15,7 @@
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use tower::ServiceExt;
+use utoipa::openapi::RefOr;
 use utoipa::openapi::security::SecurityScheme;
 
 use crate::tests::stubs::test_app_state;
@@ -56,7 +57,7 @@ fn api_doc_registers_both_security_schemes() {
         .get("session_cookie")
         .expect("session_cookie scheme must be registered");
     assert!(
-        matches!(session, SecurityScheme::ApiKey(_)),
+        matches!(session, RefOr::T(SecurityScheme::ApiKey(_))),
         "session_cookie should be an ApiKey scheme"
     );
 
@@ -64,7 +65,7 @@ fn api_doc_registers_both_security_schemes() {
         .get("bearer_auth")
         .expect("bearer_auth scheme must be registered");
     assert!(
-        matches!(bearer, SecurityScheme::Http(_)),
+        matches!(bearer, RefOr::T(SecurityScheme::Http(_))),
         "bearer_auth should be an Http scheme"
     );
 }
