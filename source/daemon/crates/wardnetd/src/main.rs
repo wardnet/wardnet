@@ -293,7 +293,7 @@ async fn run(
         ),
     };
 
-    let host_id = sysinfo::System::host_name().unwrap_or_else(|| "wardnet".to_owned());
+    let host_id = sysinfo::System::host_name().unwrap_or_else(|_| "wardnet".to_owned());
 
     // One shutdown token shared by three consumers:
     //   - `shutdown_signal` below (waits on it alongside SIGINT/SIGTERM)
