@@ -16,9 +16,6 @@ Last audited: 2026-08-31, against `main` at `310c12b9`.
 
 | workflow | scope | why |
 |---|---|---|
-| `ci-build.yml` | `security-events: write` | `codeql-action/upload-sarif` publishes clippy findings to Code Scanning. Silently stops publishing without it — it does not fail. |
-| `ci-test.yml` | `contents: write`, `pull-requests: write` | Ceiling for `coverage.yml`'s bulwark job below. |
-| `coverage.yml` | `contents: write`, `pull-requests: write` | bulwark caches coverage baselines on the `bulwark-state` branch and posts a sticky PR summary. |
 | `cubit.yml` | `contents: write` | Pushes the `cubit-state` baseline branch on a push to `main`. |
 | `release-edge.yml` | `contents: write` (×3) | Pushes the `edge-v*` tag, publishes the release, prunes superseded ones. |
 | `release-edge.yml` | `id-token: write` | SLSA provenance attestation. |
@@ -37,8 +34,8 @@ editing them is drift that the next `gt repo sync` reverts.
 | grant | why |
 |---|---|
 | `statuses: write` | `reusable-attest` records the validated-tree commit status. |
-| `contents: write` + `pull-requests: write` on the bulwark stage | Same baseline-caching and PR-comment needs as above. |
-| `security-events: write` on the build stage | This repo's own `stage_permissions.build`, for the SARIF upload. |
+| `statuses: write`, `pull-requests: write`, `id-token: write` on `lydite` | Publishes the `lydite/referral` status and the PR comment. |
+| `contents: write` on `lydite-baseline` | Records the coverage baseline on a push to `main`. |
 | `contents: write` (gt-sync, dependabot-auto-merge) | Committing a re-render, and merging a Dependabot PR. |
 
 Narrowing any of these is a gt change, not a wardnet one.
@@ -74,7 +71,7 @@ Both need a live run to settle, and neither is exercised by pull-request CI.
 Scorecard also reports, on the same page:
 
 - `PinnedDependenciesID` — first-party actions on moving majors
-  (`wardnet/bulwark@v2`, `wardnet/cubit@v0`, `pedromvgomes/gt@v1`). Deliberate:
+  (`wardnet/cubit@v0`, `pedromvgomes/gt@v5`). Deliberate:
   fixes reach every repo without a bump. Third-party actions **are** SHA-pinned.
 - `CodeReviewID` — `required_approvals: 0`, a solo-maintainer decision recorded
   in `.gt-repo.yaml`.

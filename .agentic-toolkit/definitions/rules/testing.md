@@ -47,10 +47,11 @@ Conventions:
   `data-testid` container — fill them per-segment.
 
 CI: each build leaf (`build-admin-web`, `build-admin-app`, `build-user-app`)
-runs `yarn turbo run test` as a required gate, and `coverage.yml`'s
-`frontend-coverage` job runs `test:coverage` and feeds LCOV/JUnit into the
-single Codecov upload. Coverage jobs are gated per change bucket so a
-frontend-only PR skips daemon/site coverage.
+runs `yarn turbo run test` as a required gate. Coverage is measured and
+gated by [lydite](https://github.com/lydite/lydite) in the `lydite` job of
+`ci-orchestration.yml`: each workspace is a component in
+`.lydite/components.yml`, run instrumented, and held to its own baseline
+(aggregate and patch) recorded on `main`.
 
 ## Test file layout — STRICT RULE
 

@@ -34,8 +34,6 @@ One edit each. The final `grep -rn "1\.<OLD>" --include="*.md"
 | `source/daemon/Cargo.toml`                 | `rust-version = "<NEW>"`                  |
 | `source/daemon/rust-toolchain.toml`        | `channel = "<NEW>"`                       |
 | `.github/actions/setup-rust/action.yml`    | `default: "<NEW>"`                        |
-| `.github/workflows/coverage.yml`           | `toolchain: "<NEW>"`                      |
-| `.github/workflows/security.yml`           | `toolchain: "<NEW>"`                      |
 | `Makefile`                                 | `RUST_IMAGE := docker.io/library/rust:<NEW>` |
 | `README.md`                                | `[![Rust](...rust-<NEW>-orange...)]`      |
 | `docs/agents/technical-stack.md`               | `Rust <NEW> (pinned in ...)`              |

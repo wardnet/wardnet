@@ -50,11 +50,11 @@ LINUX_TARGET := $(CURDIR)/.target-linux
 # Coverage: files excluded from cargo-llvm-cov.  Single source of truth —
 # CI calls `make coverage-daemon` with COV_FMT overridden for LCOV output.
 COV_IGNORE := (main\.rs|noop_.*\.rs|db\.rs|web\.rs|api/mod\.rs|auth_context\.rs|command\.rs|policy_router_netlink\.rs|firewall_netlink\.rs|uninstall/ops\.rs|route_monitor\.rs|mdns_advertiser\.rs|mdns_observer\.rs|pnet_network_probe\.rs|garp_pnet\.rs|tunnel_exit_probe\.rs|tunnel_throughput_tester\.rs|tunnel_latency_prober\.rs|inbound_wg_peer_monitor\.rs|linux_watchdog\.rs|wardnet-test-agent/.*|wardnet-test-support/.*|wardnetd-mock/src/events\.rs|wardnetd-data/src/lib\.rs)
-# Default: human-readable summary.  CI overrides:
+# Default: human-readable summary.  For an LCOV file:
 #   make coverage-daemon COV_FMT="--lcov --output-path ../../coverage/daemon-lcov.info"
 COV_FMT    ?= --summary-only
-# Optional cargo-llvm-cov subcommand (e.g. `nextest --profile ci` so CI
-# emits a JUnit XML alongside the LCOV file). Default: empty -> standard
+# Optional cargo-llvm-cov subcommand (e.g. `nextest --profile ci` to
+# emit a JUnit XML alongside the LCOV file). Default: empty -> standard
 # cargo test runner, which is what local devs want.
 COV_RUNNER ?=
 
@@ -272,24 +272,11 @@ else
 check-daemon: check-daemon-container
 endif
 
-# SARIF_OUT: when set to a path, `check-daemon-native` pipes clippy output
-# through `clippy-sarif` and writes a SARIF file there (for CI upload to the
-# GitHub Code Scanning tab). When unset, clippy runs plainly — no extra
-# tooling required for local dev.
-SARIF_OUT ?=
-
 check-daemon-native:
 	$(DAEMON_DIR)/build-support/check-inline-tests.sh
 	$(DAEMON_DIR)/build-support/check-auth-constructors.sh
 	cd $(DAEMON_DIR) && cargo fmt --check
-	@set -o pipefail; \
-	if [ -n "$(SARIF_OUT)" ]; then \
-		echo "Emitting clippy SARIF -> $(SARIF_OUT)"; \
-		cd $(DAEMON_DIR) && cargo clippy --all-targets --message-format=json -- -D warnings \
-			| clippy-sarif | tee "$(abspath $(SARIF_OUT))" | sarif-fmt; \
-	else \
-		cd $(DAEMON_DIR) && cargo clippy --all-targets -- -D warnings; \
-	fi
+	cd $(DAEMON_DIR) && cargo clippy --all-targets -- -D warnings
 	cd $(DAEMON_DIR) && cargo test --workspace
 
 check-daemon-container:
@@ -320,8 +307,8 @@ coverage-daemon-native:
 # coverage-daemon-report-json: regenerate a JSON report from the profile
 # data `coverage-daemon` just collected, without re-running tests — `cargo
 # llvm-cov report` reads the same profraw cargo-llvm-cov left behind, as
-# long as nothing ran `cargo llvm-cov clean` in between. CI runs this right
-# after `coverage-daemon` to also feed bulwark's --rust-report.
+# long as nothing ran `cargo llvm-cov clean` in between. Run it right
+# after `coverage-daemon` for the per-file JSON report.
 coverage-daemon-report-json:
 	cd $(DAEMON_DIR) && cargo llvm-cov report --json \
 		--output-path ../../coverage/daemon-llvm-cov.json \

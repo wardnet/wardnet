@@ -53,22 +53,6 @@ dependabot:
     directory: /source/end2end-tests/web-ui/mocks/wardnet-cloud
   - ecosystem: github-actions
     directory: /
-    groups:
-      - name: codeql-action
-        patterns:
-          - github/codeql-action*
-        note: |
-          codeql-action/init and codeql-action/analyze MUST move in lockstep:
-          init writes a config file stamped with its own version and analyze
-          refuses to read one written by a different version, failing with
-          "Loaded a configuration file for version X, but running version Y".
-
-          Dependabot treats each action path as its own dependency, so without
-          this group it opens a separate PR per path. The daily auto-merge batch
-          then lands one of them alone and main goes red — and because the
-          sibling PR now fails that same broken CodeQL job, auto-merge won't
-          merge it either, so main stays red until a human intervenes. That
-          deadlock cost us #991, #1059 and #1069.
   - ecosystem: gomod
     directory: /source/sdk/wardnet-go
   - ecosystem: gomod
@@ -98,17 +82,15 @@ dependabot_auto_merge:
 gt_bot_app:
   client_id: Iv23liDpSHJ19WScANhT
   id: 4937364
-lydite:
-  enabled: false
 pipeline:
   ci:
+    stages:
+      - preflight
+      - build
+      - end2end
     stage_permissions:
       build:
         actions: read
-        security-events: write
-      test:
-        contents: write
-        pull-requests: write
     independent_stages:
       - end2end
   cd:

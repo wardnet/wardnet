@@ -151,9 +151,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      # No clippy SARIF upload happens (check-daemon is skipped), but the leaf
-      # declares the scope and a reusable workflow may not exceed its caller.
-      security-events: write
       # build-web reads @wardnet/* from GitHub Packages.
       packages: read
     uses: ./.github/workflows/build-daemon.yml
