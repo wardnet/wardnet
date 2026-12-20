@@ -28,7 +28,8 @@ fn leak(s: String) -> &'static str {
 
 /// Generate a keypair, sign `payload`, return `(pk_text, sig_text)`.
 fn signed_pair(payload: &[u8]) -> (String, String) {
-    let keypair = KeyPair::generate_unencrypted_keypair().expect("keypair");
+    let keypair =
+        KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519).expect("keypair");
     let pk_text = keypair.pk.to_box().expect("pk box").into_string();
     let mut reader = Cursor::new(payload);
     let signature_box = sign(
