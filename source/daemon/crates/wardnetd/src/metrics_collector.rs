@@ -161,11 +161,25 @@ async fn collection_loop(
 ) {
     let instruments = Instruments::new(&meter, &config);
 
-    let mut sys = System::new_all();
-    let mut components = Components::new_with_refreshed_list();
-    let mut networks = Networks::new_with_refreshed_list();
+    // A sysinfo source that cannot be opened is logged once and its metrics
+    // are skipped for the life of the loop; the remaining metrics still flow.
+    let mut sys = System::new_all()
+        .inspect_err(|e| {
+            tracing::warn!(error = %e, "sysinfo system unavailable, skipping cpu and memory metrics: {e}");
+        })
+        .ok();
+    let mut components = Components::new_with_refreshed_list()
+        .inspect_err(|e| {
+            tracing::warn!(error = %e, "sysinfo components unavailable, skipping temperature metric: {e}");
+        })
+        .ok();
+    let mut networks = Networks::new_with_refreshed_list()
+        .inspect_err(|e| {
+            tracing::warn!(error = %e, "sysinfo networks unavailable, skipping network metrics: {e}");
+        })
+        .ok();
 
-    let has_temp_sensors = !components.list().is_empty();
+    let has_temp_sensors = components.as_ref().is_some_and(|c| !c.list().is_empty());
     if !has_temp_sensors && instruments.temperature.is_some() {
         tracing::info!("no temperature sensors found, skipping system.temperature metric");
     }
@@ -179,19 +193,22 @@ async fn collection_loop(
         }
 
         // -- System metrics --
-        sys.refresh_cpu_all();
-        sys.refresh_memory();
+        if let Some(sys) = sys.as_mut() {
+            sys.refresh_cpu_all();
+            sys.refresh_memory();
 
-        if let Some(gauge) = &instruments.cpu_utilization {
-            let utilization = f64::from(sys.global_cpu_usage()) / 100.0;
-            gauge.record(utilization, &[]);
-        }
+            if let Some(gauge) = &instruments.cpu_utilization {
+                let utilization = f64::from(sys.global_cpu_usage()) / 100.0;
+                gauge.record(utilization, &[]);
+            }
 
-        if let Some(gauge) = &instruments.memory_usage {
-            gauge.record(sys.used_memory(), &[]);
+            if let Some(gauge) = &instruments.memory_usage {
+                gauge.record(sys.used_memory(), &[]);
+            }
         }
 
         if let Some(gauge) = &instruments.temperature
+            && let Some(components) = components.as_mut()
             && has_temp_sensors
         {
             components.refresh(true);
@@ -202,9 +219,11 @@ async fn collection_loop(
             }
         }
 
-        if let Some(gauge) = &instruments.network_io {
+        if let Some(gauge) = &instruments.network_io
+            && let Some(networks) = networks.as_mut()
+        {
             networks.refresh(true);
-            for (name, data) in &networks {
+            for (name, data) in &*networks {
                 gauge.record(
                     data.total_received(),
                     &[
