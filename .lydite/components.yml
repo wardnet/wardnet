@@ -1,0 +1,78 @@
+# What lydite builds, tests, scans and gates in wardnet.
+#
+# A component is the unit its build tool treats as a whole:
+#
+# - source/daemon is one Cargo workspace behind one `cargo --workspace`
+#   invocation, so it is one component however many crates it holds.
+#   source/daemon/fuzz is a separate workspace the daemon's Cargo.toml
+#   excludes; it is built by the fuzzing workflows, not tested here.
+# - source/ is a Yarn-workspaces monorepo with one lockfile, but every
+#   workspace is its own `vitest run`, so each is its own component.
+#   @wardnet/js resolves through its built dist/, so the components that
+#   import it build it first (turbo's `<pkg>^...` filter builds every
+#   workspace dependency of <pkg>, not <pkg> itself). @wardnet/web exports
+#   its src/ directly and needs no build.
+# - source/sdk/wardnet-go and source/wctl are separate Go modules.
+#
+# The end-to-end suites under source/end2end-tests run against a built image
+# in ci-end2end.yml, not as unit suites, so they are excluded below together
+# with the deploy scripts and the ClusterFuzzLite build.
+excludes:
+  - "source/end2end-tests/**"
+  - "deploy/**"
+  - ".clusterfuzzlite/**"
+  - ".agentic-toolkit/**"
+
+components:
+  - name: daemon
+    dir: source/daemon
+    runner: cargo-nextest
+    args: ["--workspace"]
+
+  - name: sdk-js
+    dir: source/sdk/wardnet-js
+    runner: vitest
+
+  - name: web
+    dir: source/web
+    runner: vitest
+    depends_on: [sdk-js]
+    setup:
+      - sh -c 'cd "$(git rev-parse --show-toplevel)/source" && yarn turbo run build --filter=@wardnet/web^...'
+
+  - name: admin-site
+    dir: source/admin-site
+    runner: vitest
+    depends_on: [sdk-js, web]
+    setup:
+      - sh -c 'cd "$(git rev-parse --show-toplevel)/source" && yarn turbo run build --filter=@wardnet/admin-site^...'
+
+  - name: admin-app
+    dir: source/admin-app
+    runner: vitest
+    depends_on: [sdk-js, web]
+    setup:
+      - sh -c 'cd "$(git rev-parse --show-toplevel)/source" && yarn turbo run build --filter=@wardnet/admin-app^...'
+
+  - name: user-app
+    dir: source/user-app
+    runner: vitest
+    depends_on: [sdk-js, web]
+    setup:
+      - sh -c 'cd "$(git rev-parse --show-toplevel)/source" && yarn turbo run build --filter=@wardnet/user-app^...'
+
+  - name: marketing-site
+    dir: source/marketing-site
+    runner: vitest
+    setup:
+      - yarn generate:release-manifests
+
+  - name: sdk-go
+    dir: source/sdk/wardnet-go
+    runner: go-test
+    args: ["./..."]
+
+  - name: wctl
+    dir: source/wctl
+    runner: go-test
+    args: ["./..."]

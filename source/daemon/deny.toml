@@ -1,9 +1,10 @@
 # cargo-deny configuration for the daemon workspace.
 #
-# Run via bulwark (`cargo-deny check licenses bans`) in CI — see the
-# `bulwark` job in .github/workflows/coverage.yml. Advisories are
-# deliberately NOT checked here: cargo-audit already covers RustSec CVEs,
-# and running both would double-report them.
+# Run by lydite's Rust scan (`cargo-deny check licenses bans`) in the
+# `lydite` CI job. Advisories are deliberately NOT checked here: lydite's
+# cargo-audit already covers RustSec CVEs, and running both would
+# double-report them. .lydite/config.yml carries the same licence allow
+# list for lydite's own licence gate; keep the two in step.
 #
 # Without this file cargo-deny falls back to a near-empty allow-list and
 # rejects essentially every dependency, including ordinary
@@ -65,8 +66,8 @@ ignore = true
 # resolve to several versions via different parents) are noise we don't
 # control, so this never failed the build. It can't even usefully warn: each
 # duplicate prints a full box-drawing dependency tree, and across this
-# workspace that is ~5,100 lines / ~290 KB of output. bulwark embeds the scan
-# output verbatim in its PR summary comment, so that alone pushed the comment
+# workspace that is ~5,100 lines / ~290 KB of output. bulwark (lydite's
+# predecessor) embedded the scan output verbatim in its PR summary comment, so that alone pushed the comment
 # past GitHub's 65,536-character limit and failed the job. Silencing it takes
 # cargo-deny's output from ~290 KB to 21 bytes ("bans ok, licenses ok").
 multiple-versions = "allow"

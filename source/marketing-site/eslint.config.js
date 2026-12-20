@@ -26,7 +26,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
-      // eslint-plugin-security — the same ruleset bulwark enforces in CI. Kept
+      // eslint-plugin-security. CI's lydite scan covers the same ground with Semgrep. Kept
       // here too so a finding surfaces in `yarn lint` while the code is being
       // written, and so `eslint-disable-next-line security/...` comments that
       // record reviewed false positives resolve to a rule that actually exists.
