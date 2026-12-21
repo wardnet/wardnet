@@ -150,6 +150,21 @@ impl Instruments {
     }
 }
 
+/// Returns an opened sysinfo source, or `None` after logging a warning when it
+/// cannot be opened. A missing source skips only its own metrics for the life
+/// of the collection loop; the other metrics still flow.
+fn open_or_skip<T>(opened: Result<T, sysinfo::Error>, source: &str, metrics: &str) -> Option<T> {
+    opened
+        .inspect_err(|e| {
+            tracing::warn!(
+                error = %e,
+                source,
+                "sysinfo {source} unavailable, skipping {metrics} metrics: {e}"
+            );
+        })
+        .ok()
+}
+
 /// Main collection loop that runs until cancelled.
 async fn collection_loop(
     system_service: Arc<dyn SystemService>,
@@ -161,23 +176,13 @@ async fn collection_loop(
 ) {
     let instruments = Instruments::new(&meter, &config);
 
-    // A sysinfo source that cannot be opened is logged once and its metrics
-    // are skipped for the life of the loop; the remaining metrics still flow.
-    let mut sys = System::new_all()
-        .inspect_err(|e| {
-            tracing::warn!(error = %e, "sysinfo system unavailable, skipping cpu and memory metrics: {e}");
-        })
-        .ok();
-    let mut components = Components::new_with_refreshed_list()
-        .inspect_err(|e| {
-            tracing::warn!(error = %e, "sysinfo components unavailable, skipping temperature metric: {e}");
-        })
-        .ok();
-    let mut networks = Networks::new_with_refreshed_list()
-        .inspect_err(|e| {
-            tracing::warn!(error = %e, "sysinfo networks unavailable, skipping network metrics: {e}");
-        })
-        .ok();
+    let mut sys = open_or_skip(System::new_all(), "system", "cpu and memory");
+    let mut components = open_or_skip(
+        Components::new_with_refreshed_list(),
+        "components",
+        "temperature",
+    );
+    let mut networks = open_or_skip(Networks::new_with_refreshed_list(), "networks", "network");
 
     let has_temp_sensors = components.as_ref().is_some_and(|c| !c.is_empty());
     if !has_temp_sensors && instruments.temperature.is_some() {
