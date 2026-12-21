@@ -1,0 +1,35 @@
+# gitleaks configuration, read from the repository root by any `gitleaks dir`
+# or `gitleaks git` run here (lydite's secret scan passes no --config).
+#
+# Each allowlist names the rule it silences and the exact files it covers, so
+# a credential pasted anywhere else, or matching any other rule, still fails.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "WireGuard keys generated for tests: unit-test configs and the e2e suites' mock gateways and tunnels, which exist only inside their containers"
+targetRules = ["generic-api-key"]
+paths = [
+  '''source/daemon/crates/wardnetd-services/src/tunnel/tests/tunnel\.rs$''',
+  '''source/daemon/crates/wardnetd-services/src/vpn/tests/provider\.rs$''',
+  '''source/end2end-tests/daemon/fixtures/nordvpn/credentials\.json$''',
+  '''source/end2end-tests/daemon/fixtures/tunnels/[a-z-]+\.conf$''',
+  '''source/end2end-tests/daemon/mocks/wg-gateway/wg0\.conf$''',
+  '''source/end2end-tests/web-ui/fixtures/tunnels\.ts$''',
+]
+
+[[allowlists]]
+description = "Fixed test strings: RFC 6455's sample Sec-WebSocket-Key, a base64 \"test-public-key\", and a doc comment the generic rule misreads"
+targetRules = ["generic-api-key"]
+paths = [
+  '''source/daemon/crates/wardnetd-api/src/api/tests/logs_ws\.rs$''',
+  '''source/daemon/crates/wardnetd-services/src/vpn/tests/nordvpn\.rs$''',
+  '''source/daemon/crates/wardnetd/src/dns/tests/dot\.rs$''',
+]
+
+[[allowlists]]
+description = "Cargo build output: compiled third-party crates and generated bindings, never committed (gitignored), present when a scan runs after a build"
+paths = [
+  '''source/daemon/(fuzz/)?target/''',
+]
