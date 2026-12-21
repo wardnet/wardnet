@@ -267,7 +267,7 @@ utoipa-axum = "0.3"
 
 # https://crates.io/crates/axum-server — TLS-terminating server with in-memory
 # RustlsConfig hot-reload (lock-free cert swap on ACME renewal).
-axum-server = { version = "0.8.0", features = ["tls-rustls"] }
+axum-server = { version = "0.9.2", features = ["tls-rustls"] }
 # https://crates.io/crates/instant-acme — async ACME (RFC 8555) client for
 # DNS-01 certificate issuance; bundles its own hyper-rustls transport.
 instant-acme = "0.8.5"
