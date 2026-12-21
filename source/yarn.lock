@@ -1745,10 +1745,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/jetbrains-mono@npm:^5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.0"
-  checksum: 10c0/ba983321b530a56696b12390a377c79a962376a33359eeda37c9a2141450802e0b630e6c232d90aab0281179e623d01c77d1bc8059ce595fe865fbc6d6022ffb
+"@fontsource-variable/jetbrains-mono@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.1"
+  checksum: 10c0/e313eeae23b6d27a61305ed928c425e2d359517f73c2d2a8e391accc6d26b9a8ea29bdec69bebe1157ba7eba52e94bb71aac8f7dce620cde3eba059177a85bec
   languageName: node
   linkType: hard
 
@@ -5214,7 +5214,7 @@ __metadata:
   resolution: "@wardnet/admin-app@workspace:admin-app"
   dependencies:
     "@fontsource-variable/inter-tight": "npm:^5.3.0"
-    "@fontsource-variable/jetbrains-mono": "npm:^5.3.0"
+    "@fontsource-variable/jetbrains-mono": "npm:^5.3.1"
     "@tailwindcss/vite": "npm:4.3.3"
     "@tanstack/react-query": "npm:5.108.7"
     "@testing-library/dom": "npm:10.4.2"
@@ -5253,7 +5253,7 @@ __metadata:
   dependencies:
     "@eslint/js": "npm:10.0.1"
     "@fontsource-variable/inter-tight": "npm:^5.3.0"
-    "@fontsource-variable/jetbrains-mono": "npm:^5.3.0"
+    "@fontsource-variable/jetbrains-mono": "npm:^5.3.1"
     "@tailwindcss/vite": "npm:4.3.3"
     "@tanstack/react-query": "npm:5.108.7"
     "@tanstack/react-table": "npm:9.2.4"
@@ -5346,7 +5346,7 @@ __metadata:
   dependencies:
     "@eslint/js": "npm:10.0.1"
     "@fontsource-variable/inter-tight": "npm:^5.3.0"
-    "@fontsource-variable/jetbrains-mono": "npm:^5.3.0"
+    "@fontsource-variable/jetbrains-mono": "npm:^5.3.1"
     "@modyfi/vite-plugin-yaml": "npm:1.1.1"
     "@octokit/rest": "npm:22.0.1"
     "@tailwindcss/vite": "npm:4.3.3"
@@ -5422,7 +5422,7 @@ __metadata:
   resolution: "@wardnet/user-app@workspace:user-app"
   dependencies:
     "@fontsource-variable/inter-tight": "npm:^5.3.0"
-    "@fontsource-variable/jetbrains-mono": "npm:^5.3.0"
+    "@fontsource-variable/jetbrains-mono": "npm:^5.3.1"
     "@tailwindcss/vite": "npm:4.3.3"
     "@tanstack/react-query": "npm:5.108.7"
     "@testing-library/dom": "npm:10.4.2"
