@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // Radix UI primitives (e.g. Select) call Pointer Capture + scrollIntoView
 // APIs that jsdom does not implement. Polyfill them as no-ops so the
