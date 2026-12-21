@@ -277,7 +277,7 @@ async fn layer_populates_timestamp() {
     tracing::info!("ts check");
 
     let received = rx.recv().await.unwrap();
-    assert!(!received.timestamp.is_empty());
+    wardnet_test_support::assert_not_empty!(received.timestamp);
     // Should be RFC3339 format.
     assert!(received.timestamp.contains('T'));
     assert!(received.timestamp.ends_with('Z'));

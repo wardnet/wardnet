@@ -194,7 +194,7 @@ async fn resolve_subject_is_a_no_op_when_nothing_is_open() {
     .await
     .unwrap();
 
-    assert!(h.push.resolved_ids().is_empty());
+    wardnet_test_support::assert_empty!(h.push.resolved_ids());
 }
 
 #[tokio::test]
@@ -205,7 +205,7 @@ async fn resolving_a_notified_anomaly_sends_one_recovery_notice() {
 
     as_admin(h.service.resolve(id)).await.unwrap();
 
-    assert!(h.repo.list_open().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.repo.list_open().await.unwrap());
     assert_eq!(h.push.resolved_ids(), vec![id]);
 }
 
@@ -237,7 +237,7 @@ async fn recovery_is_suppressed_when_the_open_was_never_notified() {
 
     as_admin(h.service.resolve(id)).await.unwrap();
 
-    assert!(h.push.resolved_ids().is_empty());
+    wardnet_test_support::assert_empty!(h.push.resolved_ids());
 }
 
 #[tokio::test]
@@ -310,7 +310,7 @@ async fn a_failing_detector_sweep_is_swallowed() {
         .await
         .unwrap();
 
-    assert!(h.repo.list_open().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.repo.list_open().await.unwrap());
 }
 
 #[tokio::test]
@@ -326,7 +326,7 @@ async fn a_hanging_detector_sweep_is_bounded_by_the_timeout() {
         .unwrap();
 
     assert_eq!(detector.detect_count(), 1);
-    assert!(h.repo.list_open().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.repo.list_open().await.unwrap());
 }
 
 // ---------------------------------------------------------------------------
@@ -347,7 +347,7 @@ async fn reevaluate_resolves_anomalies_whose_condition_ended() {
 
     assert_eq!(summary.evaluated, 1);
     assert_eq!(summary.resolved, 1);
-    assert!(h.repo.list_open().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.repo.list_open().await.unwrap());
     assert_eq!(h.push.resolved_ids().len(), 1);
 }
 
@@ -506,7 +506,7 @@ async fn list_clamps_an_absurd_limit() {
         .await
         .unwrap();
 
-    assert!(all.is_empty());
+    wardnet_test_support::assert_empty!(all);
 }
 
 #[tokio::test]

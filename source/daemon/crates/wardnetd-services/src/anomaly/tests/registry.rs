@@ -121,5 +121,5 @@ fn the_schedule_is_deterministically_ordered() {
 
 #[test]
 fn an_empty_registry_has_nothing_to_schedule() {
-    assert!(AnomalyDetectorRegistry::empty().schedule().is_empty());
+    wardnet_test_support::assert_empty!(AnomalyDetectorRegistry::empty().schedule());
 }

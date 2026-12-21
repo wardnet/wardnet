@@ -41,7 +41,7 @@ async fn noop_tunnel_interface_all_methods_ok() {
     t.get_stats("wg_mock0").await.unwrap().unwrap();
     t.tear_down("wg_mock0").await.unwrap();
     t.remove("wg_mock0").await.unwrap();
-    assert!(t.list().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(t.list().await.unwrap());
 }
 
 #[tokio::test]
@@ -65,7 +65,7 @@ async fn noop_policy_router_all_methods_ok() {
     p.add_route_table("wg_mock0", 100).await.unwrap();
     assert!(p.has_route_table(100).await.unwrap());
     p.add_ip_rule("10.0.0.2", 100, 3000).await.unwrap();
-    assert!(p.list_wardnet_rules().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(p.list_wardnet_rules().await.unwrap());
     p.remove_ip_rule("10.0.0.2", 100, 3000).await.unwrap();
     p.remove_route_table(100).await.unwrap();
     p.flush_conntrack("10.0.0.2").await.unwrap();

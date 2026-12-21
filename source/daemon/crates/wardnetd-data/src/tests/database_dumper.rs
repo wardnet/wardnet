@@ -64,7 +64,7 @@ async fn dump_and_restore_round_trip() {
 
     let dumper = SqliteDumper::new(src_pool.clone(), src_path.clone());
     let bytes = dumper.dump().await.unwrap();
-    assert!(!bytes.is_empty());
+    wardnet_test_support::assert_not_empty!(bytes);
     src_pool.close().await;
 
     // Restore into a fresh destination path.

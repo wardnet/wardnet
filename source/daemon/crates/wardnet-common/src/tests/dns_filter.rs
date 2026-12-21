@@ -23,14 +23,22 @@ fn device_dns_filter_settings_default_for() {
     let settings = DeviceDnsFilterSettings::default_for(device_id);
     assert_eq!(settings.device_id, device_id);
     assert!(settings.enabled);
-    assert!(settings.profile_ids.is_empty());
+    assert!(
+        settings.profile_ids.is_empty(),
+        "{:?}",
+        settings.profile_ids
+    );
 }
 
 #[test]
 fn dns_filter_config_default() {
     let cfg = DnsFilterConfig::default();
     assert!(cfg.enabled);
-    assert!(cfg.default_profile_ids.is_empty());
+    assert!(
+        cfg.default_profile_ids.is_empty(),
+        "{:?}",
+        cfg.default_profile_ids
+    );
 }
 
 #[test]

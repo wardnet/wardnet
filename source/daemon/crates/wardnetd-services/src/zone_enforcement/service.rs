@@ -887,8 +887,7 @@ impl ZoneEnforcementServiceImpl {
             .map(|d| {
                 let targets: Vec<String> = switchback_acc
                     .get(&d.id)
-                    .map(|(_, cidrs)| cidrs.iter().cloned().collect())
-                    .unwrap_or_default();
+                    .map_or_default(|(_, cidrs)| cidrs.iter().cloned().collect());
                 (d.id, d.last_ip.clone(), targets)
             })
             .collect();

@@ -75,8 +75,7 @@ where
         let id = req
             .extensions()
             .get::<RequestId>()
-            .map(|r| r.0.clone())
-            .unwrap_or_default();
+            .map_or_default(|r| r.0.clone());
 
         let mut inner = self.inner.clone();
         Box::pin(REQUEST_ID.scope(id, async move { inner.call(req).await }))

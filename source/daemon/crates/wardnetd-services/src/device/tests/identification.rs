@@ -414,7 +414,7 @@ async fn an_ip_with_no_device_is_skipped() {
 
     let device = h.devices.find_by_id(&id).await.unwrap().unwrap();
     assert_eq!(device.manufacturer, None);
-    assert!(as_admin(h.svc.signals_for(&id)).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(as_admin(h.svc.signals_for(&id)).await.unwrap());
 }
 
 #[tokio::test]
@@ -548,9 +548,9 @@ async fn a_probe_that_finds_nothing_is_a_result_not_a_failure() {
 
     let outcome = as_admin(h.svc.probe_device(&id)).await.unwrap();
 
-    assert!(outcome.answering_ports.is_empty());
-    assert!(!outcome.ports_probed.is_empty());
-    assert!(as_admin(h.svc.signals_for(&id)).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(outcome.answering_ports);
+    wardnet_test_support::assert_not_empty!(outcome.ports_probed);
+    wardnet_test_support::assert_empty!(as_admin(h.svc.signals_for(&id)).await.unwrap());
 }
 
 #[tokio::test]
@@ -646,7 +646,7 @@ async fn a_globally_routable_address_is_refused() {
     let err = as_admin(h.svc.probe_device(&id)).await.unwrap_err();
 
     assert!(matches!(err, AppError::Conflict(_)), "got {err:?}");
-    assert!(prober.calls().is_empty());
+    wardnet_test_support::assert_empty!(prober.calls());
 }
 
 #[tokio::test]
@@ -677,7 +677,7 @@ async fn an_unparseable_address_is_refused() {
     let err = as_admin(h.svc.probe_device(&id)).await.unwrap_err();
 
     assert!(matches!(err, AppError::Conflict(_)), "got {err:?}");
-    assert!(prober.calls().is_empty());
+    wardnet_test_support::assert_empty!(prober.calls());
 }
 
 #[tokio::test]

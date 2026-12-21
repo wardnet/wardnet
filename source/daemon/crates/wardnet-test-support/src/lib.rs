@@ -156,3 +156,33 @@ pub fn capture_logs(max_level: tracing::Level) -> LogCapture {
     });
     LogCapture { buf, prev }
 }
+
+/// Asserts that a collection or string is empty, printing it when it is not.
+///
+/// The expression is evaluated once, so a call such as
+/// `repo.list().await.unwrap()` can be passed directly.
+#[macro_export]
+macro_rules! assert_empty {
+    ($value:expr $(,)?) => {{
+        let value = &$value;
+        assert!(
+            value.is_empty(),
+            "expected `{}` to be empty, got {:?}",
+            stringify!($value),
+            value
+        );
+    }};
+}
+
+/// Asserts that a collection or string is not empty, naming the expression
+/// when it is.
+#[macro_export]
+macro_rules! assert_not_empty {
+    ($value:expr $(,)?) => {{
+        assert!(
+            !$value.is_empty(),
+            "expected `{}` to be non-empty",
+            stringify!($value)
+        );
+    }};
+}

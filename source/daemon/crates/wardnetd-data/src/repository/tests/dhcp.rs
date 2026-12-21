@@ -338,7 +338,7 @@ async fn delete_reservation() {
     repo.delete_reservation(id).await.unwrap();
 
     let reservations = repo.list_reservations().await.unwrap();
-    assert!(reservations.is_empty());
+    wardnet_test_support::assert_empty!(reservations);
 }
 
 #[tokio::test]
@@ -602,7 +602,7 @@ async fn delete_reservation_nonexistent() {
         .unwrap();
 
     let reservations = repo.list_reservations().await.unwrap();
-    assert!(reservations.is_empty());
+    wardnet_test_support::assert_empty!(reservations);
 }
 
 #[tokio::test]

@@ -165,7 +165,7 @@ async fn the_engine_runs_with_no_preventive_detectors() {
     tokio::time::sleep(Duration::from_millis(10)).await;
     engine.shutdown().await;
 
-    assert!(service.runs().is_empty());
+    wardnet_test_support::assert_empty!(service.runs());
     assert_eq!(service.reevaluation_count(), 1);
 }
 

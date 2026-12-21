@@ -63,7 +63,7 @@ fn is_bare_semver_invalid() {
 
 #[test]
 fn version_const_is_nonempty() {
-    assert!(!VERSION.is_empty());
+    wardnet_test_support::assert_not_empty!(VERSION);
 }
 
 #[test]
@@ -71,7 +71,7 @@ fn release_version_const_is_nonempty() {
     // Compile-time CalVer from the workspace-root `CALVER` file (via
     // each crate's build.rs). If `read_calver` ever wires up wrong,
     // the const would be empty here.
-    assert!(!RELEASE_VERSION.is_empty());
+    wardnet_test_support::assert_not_empty!(RELEASE_VERSION);
 }
 
 #[test]
@@ -82,7 +82,7 @@ fn read_calver_resolves_workspace_file() {
     // env-injected RELEASE_VERSION — content equality means the build
     // script and runtime are reading the same source of truth.
     let contents = read_calver();
-    assert!(!contents.is_empty());
+    wardnet_test_support::assert_not_empty!(contents);
     assert_eq!(contents, RELEASE_VERSION);
 }
 

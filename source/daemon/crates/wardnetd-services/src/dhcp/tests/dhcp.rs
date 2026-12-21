@@ -887,7 +887,7 @@ async fn list_leases_empty() {
     let resp = auth_context::with_context(admin_ctx(), svc.list_leases())
         .await
         .unwrap();
-    assert!(resp.leases.is_empty());
+    wardnet_test_support::assert_empty!(resp.leases);
 }
 
 #[tokio::test]

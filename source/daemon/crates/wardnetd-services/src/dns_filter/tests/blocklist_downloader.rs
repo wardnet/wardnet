@@ -84,7 +84,9 @@ fn parse_extracts_and_dedupes_domain_blocks() {
 
 #[test]
 fn parse_returns_empty_for_html_ish_body() {
-    assert!(parse_blocklist_body("<html><body>Not Found</body></html>").is_empty());
+    wardnet_test_support::assert_empty!(parse_blocklist_body(
+        "<html><body>Not Found</body></html>"
+    ));
 }
 
 // ── refresh_blocklist ──────────────────────────────────────────────────────

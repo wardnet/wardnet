@@ -440,12 +440,11 @@ async fn rows_with_an_unparseable_id_are_skipped() {
     .await
     .unwrap();
 
-    assert!(
+    wardnet_test_support::assert_empty!(
         SqliteAnomalyRepository::new(pool)
             .list_open()
             .await
             .unwrap()
-            .is_empty()
     );
 }
 
@@ -461,12 +460,11 @@ async fn rows_with_unparseable_timestamps_are_skipped() {
     .await
     .unwrap();
 
-    assert!(
+    wardnet_test_support::assert_empty!(
         SqliteAnomalyRepository::new(pool)
             .list_open()
             .await
             .unwrap()
-            .is_empty()
     );
 }
 

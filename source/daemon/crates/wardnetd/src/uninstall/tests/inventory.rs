@@ -73,7 +73,7 @@ fn default_tier_still_removes_daemon_scratch_under_the_data_directory() {
 fn purge_removes_the_data_directory_and_keeps_nothing() {
     let items = build_inventory(true, false);
 
-    assert!(kept(&items).is_empty());
+    wardnet_test_support::assert_empty!(kept(&items));
     assert!(removed(&items).contains(&DATA_DIR.to_owned()));
 }
 

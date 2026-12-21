@@ -11,15 +11,15 @@
 # (typical OSS-Fuzz projects bump quarterly). Bumping procedure:
 #
 #   1. Pick a nightly from the same minor version as the daemon's
-#      stable pin (currently 1.98 — see ../rust-toolchain.toml and
+#      stable pin (currently 1.100 — see ../rust-toolchain.toml and
 #      the workspace `rust-version`). Tracking the stable minor avoids
 #      running the fuzzer on unreleased compiler features that would
 #      never be exercised by production builds.
 #
 #      Rust's cadence is a strict 6 weeks, so given stable <N> shipped
-#      on date S, the <N>-nightly window ran S-12w → S-6w. 1.98 shipped
-#      2026-08-18, putting its window at 2026-05-26 → 2026-07-06;
-#      2026-07-07 already resolves to 1.99.0-nightly. Pick a date late
+#      on date S, the <N>-nightly window ran S-12w → S-6w. 1.100 shipped
+#      2026-11-10, putting its window at 2026-08-18 → 2026-09-29;
+#      2026-09-27 already resolves to 1.101.0-nightly. Pick a date late
 #      in the window but clear of the branch cut.
 #
 #      Resolve a date without needing the OSS-Fuzz image — the dist
@@ -35,5 +35,5 @@
 # Dependabot doesn't auto-bump this — no ecosystem support for
 # nightly-date pins.
 [toolchain]
-channel = "nightly-2026-07-01"
+channel = "nightly-2026-09-22"
 components = ["rust-src"]

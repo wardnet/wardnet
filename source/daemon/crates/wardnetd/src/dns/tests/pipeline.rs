@@ -854,7 +854,7 @@ async fn unresolvable_tunnel_forwarder_returns_servfail() {
         ResponseCode::ServFail,
         "an unresolvable tunnel must fail closed, never leak to the default upstream"
     );
-    assert!(response.answers.is_empty());
+    wardnet_test_support::assert_empty!(response.answers);
     assert_eq!(next_row(&mut rx).await.result, "upstream_error");
 }
 
@@ -970,7 +970,7 @@ async fn device_authenticated_client_tunnel_binding_fails_closed() {
         ResponseCode::ServFail,
         "a device's unresolvable tunnel binding must fail closed, not leak to the default upstream"
     );
-    assert!(response.answers.is_empty());
+    wardnet_test_support::assert_empty!(response.answers);
     let row = next_row(&mut rx).await;
     assert_eq!(row.result, "upstream_error");
     assert_eq!(
@@ -1034,7 +1034,7 @@ async fn upstream_nxdomain_is_relayed_with_the_negative_ttl() {
         ResponseCode::NXDomain,
         "a negative answer is a valid resolution, never ServFail"
     );
-    assert!(response.answers.is_empty());
+    wardnet_test_support::assert_empty!(response.answers);
     assert!(
         !response.authorities.is_empty(),
         "the SOA must be relayed so clients can negatively cache"
@@ -1204,7 +1204,7 @@ async fn reverse_ptr_for_an_unknown_private_ip_is_authoritative_nxdomain() {
         response.metadata.authoritative,
         "NXDOMAIN must carry the AA bit"
     );
-    assert!(response.answers.is_empty());
+    wardnet_test_support::assert_empty!(response.answers);
     assert!(
         !response.authorities.is_empty(),
         "the synthetic SOA must ride along so the negative is cacheable"
@@ -1383,7 +1383,7 @@ async fn reverse_ptr_with_only_unrenderable_targets_is_nodata_not_nxdomain() {
     // this is NODATA — NoError with the SOA for negative caching — not NXDOMAIN,
     // which would wrongly assert the name does not exist.
     assert_eq!(response.metadata.response_code, ResponseCode::NoError);
-    assert!(response.answers.is_empty());
+    wardnet_test_support::assert_empty!(response.answers);
     assert!(
         !response.authorities.is_empty(),
         "the SOA must ride along so the negative is cacheable"

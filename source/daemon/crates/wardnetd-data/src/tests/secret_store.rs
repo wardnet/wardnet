@@ -201,7 +201,7 @@ async fn file_secret_store_restore_from_backup_replaces_store_state() {
 async fn null_secret_store_backup_contents_is_empty() {
     let store = NullSecretStore;
     let entries = store.backup_contents().await.unwrap();
-    assert!(entries.is_empty());
+    wardnet_test_support::assert_empty!(entries);
 }
 
 #[test]

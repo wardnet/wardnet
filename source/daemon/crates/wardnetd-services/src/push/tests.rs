@@ -450,7 +450,7 @@ async fn tunnel_failures_do_not_push_directly_they_become_anomalies() {
 
     assert!(h.sender.sent.lock().unwrap().is_empty());
     // And nothing reaches the feed by this route either.
-    assert!(h.notifications.list_recent(10).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.notifications.list_recent(10).await.unwrap());
 }
 
 #[tokio::test]
@@ -473,7 +473,7 @@ async fn gone_subscriptions_are_pruned() {
 
     // The push was attempted, and the dead subscription was removed.
     assert_eq!(h.sender.sent.lock().unwrap().len(), 1);
-    assert!(h.push_repo.list_admins().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.push_repo.list_admins().await.unwrap());
 }
 
 #[tokio::test]
@@ -528,7 +528,7 @@ async fn a_disabled_admin_stops_receiving_notifications() {
         .await
         .unwrap();
 
-    assert!(h.push_repo.list_admins().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.push_repo.list_admins().await.unwrap());
 }
 
 #[tokio::test]
@@ -638,12 +638,11 @@ async fn unsubscribe_without_endpoint_removes_all_caller_subscriptions() {
     .await
     .unwrap();
 
-    assert!(
+    wardnet_test_support::assert_empty!(
         h.push_repo
             .list_by_owner(OWNER_KIND_DEVICE, "aa:bb:cc:aa")
             .await
             .unwrap()
-            .is_empty()
     );
 }
 
@@ -902,7 +901,7 @@ async fn device_keyed_notifications_are_not_persisted_to_the_feed() {
     .await;
 
     assert_eq!(h.sender.sent.lock().unwrap().len(), 1);
-    assert!(h.notifications.list_recent(10).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.notifications.list_recent(10).await.unwrap());
 }
 
 #[tokio::test]
@@ -943,7 +942,7 @@ async fn recent_notifications_requires_admin_and_returns_newest_first() {
     auth_context::with_context(AuthContext::system(), h.service.clear_notifications())
         .await
         .unwrap();
-    assert!(h.notifications.list_recent(10).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.notifications.list_recent(10).await.unwrap());
 }
 
 #[tokio::test]

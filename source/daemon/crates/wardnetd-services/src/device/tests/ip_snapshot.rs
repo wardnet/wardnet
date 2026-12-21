@@ -210,10 +210,10 @@ async fn find_all_by_ip_default_filters_and_skips_the_empty_sentinel() {
 
     assert_eq!(repo.find_all_by_ip("192.168.1.50").await.unwrap().len(), 2);
     assert_eq!(repo.find_all_by_ip("192.168.1.60").await.unwrap().len(), 1);
-    assert!(repo.find_all_by_ip("10.0.0.1").await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.find_all_by_ip("10.0.0.1").await.unwrap());
     // The empty-string guard returns before scanning, so it never matches the
     // departed row above.
-    assert!(repo.find_all_by_ip("").await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.find_all_by_ip("").await.unwrap());
 }
 
 #[tokio::test]

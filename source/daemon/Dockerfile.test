@@ -60,14 +60,14 @@ FROM web-${WEB_DIST} AS web
 # rust-version in source/daemon/rust-toolchain.toml.
 # The toolchain layer every Rust stage below shares, so the apt install and the
 # cargo-chef install are paid once and cached rather than repeated per stage.
-FROM rust:1.98-slim-bookworm@sha256:ebd900bae66fd508b466cef82d64a83a5fb34682e4c8b2797a42908bddc95a57 AS chef
+FROM rust:1.100-slim-bookworm@sha256:47145dcd375f5f2a29b245a79009b5a341c6001cf42e9bff5f5e5ab9f4abf16a AS chef
 
 # minisign is needed at build time to generate the ephemeral signing
 # key + sign the synthetic release tarball that install.sh consumes.
 #
 # clang + libclang-dev: rustables' build.rs runs bindgen against
 # <linux/netfilter/nf_tables.h> (issue #307). linux-libc-dev supplies
-# those kernel uapi headers — unlike the full rust:1.98 image the
+# those kernel uapi headers — unlike the full rust:1.100 image the
 # Makefile container path uses, the slim image here ships neither the
 # headers nor libclang, so both must be added explicitly.
 RUN apt-get update \
