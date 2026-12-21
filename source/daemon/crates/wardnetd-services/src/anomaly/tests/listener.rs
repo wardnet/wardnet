@@ -140,28 +140,22 @@ fn a_deliberate_tear_down_clears_both_tunnel_anomalies() {
 /// would close itself the instant it opened.
 #[test]
 fn a_vanished_interface_clears_nothing() {
-    assert!(
-        resolutions_from_event(&WardnetEvent::TunnelDown {
-            tunnel_id: Uuid::new_v4(),
-            interface_name: "wg_ward0".to_owned(),
-            reason: TUNNEL_DOWN_INTERFACE_ABSENT.to_owned(),
-            timestamp: Utc::now(),
-        })
-        .is_empty()
-    );
+    wardnet_test_support::assert_empty!(resolutions_from_event(&WardnetEvent::TunnelDown {
+        tunnel_id: Uuid::new_v4(),
+        interface_name: "wg_ward0".to_owned(),
+        reason: TUNNEL_DOWN_INTERFACE_ABSENT.to_owned(),
+        timestamp: Utc::now(),
+    }));
 }
 
 #[test]
 fn ordinary_events_clear_nothing() {
-    assert!(
-        resolutions_from_event(&WardnetEvent::TunnelStartFailed {
-            tunnel_id: Uuid::new_v4(),
-            interface_name: "wg_ward0".to_owned(),
-            error: "boom".to_owned(),
-            timestamp: Utc::now(),
-        })
-        .is_empty()
-    );
+    wardnet_test_support::assert_empty!(resolutions_from_event(&WardnetEvent::TunnelStartFailed {
+        tunnel_id: Uuid::new_v4(),
+        interface_name: "wg_ward0".to_owned(),
+        error: "boom".to_owned(),
+        timestamp: Utc::now(),
+    }));
 }
 
 #[test]
@@ -365,7 +359,7 @@ async fn the_listener_resolves_tunnel_anomalies_on_a_deliberate_tear_down() {
         ]
     );
     // A tear-down is not itself a problem.
-    assert!(service.submitted().is_empty());
+    wardnet_test_support::assert_empty!(service.submitted());
 }
 
 #[tokio::test]

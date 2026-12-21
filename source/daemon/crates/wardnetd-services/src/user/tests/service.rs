@@ -528,7 +528,7 @@ async fn issue_enrolment_returns_a_token_and_stores_only_its_hash() {
         .await
         .unwrap();
 
-    assert!(!invite.token.is_empty());
+    wardnet_test_support::assert_not_empty!(invite.token);
     assert_eq!(invite.user_id, member());
 
     let stored = f.enrolments.rows.lock().unwrap()[0].clone();

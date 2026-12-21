@@ -83,8 +83,6 @@ cron.workspace = true
 regex.workspace = true
 # https://crates.io/crates/hickory-proto
 hickory-proto.workspace = true
-# https://crates.io/crates/semver — version comparison for auto-update
-semver.workspace = true
 # https://crates.io/crates/minisign-verify — signature verification for release tarballs
 minisign-verify.workspace = true
 # https://crates.io/crates/flate2 — gzip for release tarballs and backup bundles
@@ -117,6 +115,8 @@ web-push-native.workspace = true
 http.workspace = true
 
 [dev-dependencies]
+# https://crates.io/crates/semver — version comparison in the auto-update tests
+semver.workspace = true
 # https://crates.io/crates/tokio
 tokio = { workspace = true, features = ["test-util"] }
 # https://crates.io/crates/toml — parse the config a restore wrote, so the

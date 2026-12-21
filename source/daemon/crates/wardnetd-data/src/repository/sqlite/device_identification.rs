@@ -94,11 +94,7 @@ impl DeviceIdentificationRepository for SqliteDeviceIdentificationRepository {
              WHERE id = ? AND manufacturer IS NULL",
         )
         .bind(manufacturer)
-        .bind(
-            serde_json::to_string(&source)
-                .map(|s| s.trim_matches('"').to_owned())
-                .unwrap_or_default(),
-        )
+        .bind(serde_json::to_string(&source).map_or_default(|s| s.trim_matches('"').to_owned()))
         .bind(device_id)
         .execute(&self.pools.write)
         .await?;

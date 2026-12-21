@@ -720,7 +720,7 @@ async fn apply_import_forwards_token_and_returns_200() {
     let body = axum::body::to_bytes(resp.into_body(), 8192).await.unwrap();
     let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
     assert_eq!(json["manifest"]["host_id"], "apply-host");
-    assert!(!json["snapshots"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_not_empty!(json["snapshots"].as_array().unwrap());
 
     assert_eq!(
         backup.calls.lock().unwrap().apply_token.as_deref(),

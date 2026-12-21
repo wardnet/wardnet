@@ -105,7 +105,7 @@ fn suspend_restore_edges_emit_only_while_premium() {
     // edge, so nothing is published.
     e.suspend();
     e.restore();
-    assert!(entitled_edges(&pubr).is_empty());
+    wardnet_test_support::assert_empty!(entitled_edges(&pubr));
     // Once premium, suspension crosses the edge and restoration crosses back.
     e.set_premium(true); // -> entitled
     e.suspend(); // -> not entitled

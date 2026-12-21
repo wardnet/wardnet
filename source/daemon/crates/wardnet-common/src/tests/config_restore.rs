@@ -382,7 +382,7 @@ fn a_bundle_that_changes_nothing_passes_through_verbatim() {
     let merged = preserve_deploy_time_keys(config, config).unwrap();
 
     assert_eq!(merged.toml, config);
-    assert!(merged.overridden.is_empty());
+    assert!(merged.overridden.is_empty(), "{:?}", merged.overridden);
 }
 
 #[test]

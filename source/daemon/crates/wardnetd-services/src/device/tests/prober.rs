@@ -68,7 +68,7 @@ async fn probing_nothing_contacts_nothing() {
         .probe(IpAddr::V4(Ipv4Addr::LOCALHOST), &[])
         .await;
 
-    assert!(answering.is_empty());
+    wardnet_test_support::assert_empty!(answering);
 }
 
 #[tokio::test]
@@ -87,7 +87,7 @@ async fn a_black_holed_address_is_bounded_rather_than_hanging() {
         .probe(IpAddr::V4(Ipv4Addr::new(240, 0, 0, 1)), &[4003, 6053])
         .await;
 
-    assert!(answering.is_empty());
+    wardnet_test_support::assert_empty!(answering);
     assert!(
         started.elapsed() < Duration::from_secs(5),
         "probe should be bounded, took {:?}",
@@ -177,7 +177,7 @@ async fn the_cap_still_bounds_a_probe_where_nothing_answers() {
     let deadline = started + Duration::from_millis(300);
     let answering = collect_until(deadline, &mut attempts).await;
 
-    assert!(answering.is_empty());
+    wardnet_test_support::assert_empty!(answering);
     assert!(
         started.elapsed() < Duration::from_secs(1),
         "the cap must cut the probe off, took {:?}",

@@ -68,7 +68,7 @@ pub async fn get_me(
         state.tunnel_service().list_tunnels(),
     )
     .await
-    .map(|r| {
+    .map_or_default(|r| {
         r.tunnels
             .into_iter()
             .map(|t| wardnet_common::api::TunnelSummary {
@@ -79,8 +79,7 @@ pub async fn get_me(
                 last_handshake: t.last_handshake,
             })
             .collect()
-    })
-    .unwrap_or_default();
+    });
     response.available_tunnels = tunnels;
 
     // Enrich with the caller's own zone (name + is_default) for the read-only

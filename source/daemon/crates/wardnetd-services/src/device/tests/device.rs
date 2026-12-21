@@ -1204,7 +1204,7 @@ async fn list_capture_enabled_device_ids_delegates_to_repo() {
     let ids = auth_context::with_context(admin_ctx(), svc.list_capture_enabled_device_ids())
         .await
         .expect("should succeed");
-    assert!(ids.is_empty()); // MockDeviceRepo returns empty list
+    wardnet_test_support::assert_empty!(ids); // MockDeviceRepo returns empty list
 }
 
 #[tokio::test]

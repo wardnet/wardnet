@@ -78,7 +78,7 @@ async fn create_list_update_delete_profile() {
     assert_eq!(updated.name, "Streaming UK");
 
     assert!(repo.delete_profile(created.id).await.unwrap());
-    assert!(repo.list_profiles().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.list_profiles().await.unwrap());
     // Deleting again reports no row.
     assert!(!repo.delete_profile(created.id).await.unwrap());
 }
@@ -187,7 +187,7 @@ async fn tunnel_rule_cascades_on_tunnel_delete() {
         .execute(&pool)
         .await
         .unwrap();
-    assert!(repo.list_rules(profile.id).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.list_rules(profile.id).await.unwrap());
     assert!(repo.get_profile(profile.id).await.unwrap().is_some());
 }
 
@@ -221,7 +221,7 @@ async fn deleting_profile_cascades_rules() {
     .unwrap();
 
     assert!(repo.delete_profile(profile.id).await.unwrap());
-    assert!(repo.list_all_rules().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.list_all_rules().await.unwrap());
 }
 
 // ── Device assignment (ordered) ──────────────────────────────────────────────
@@ -258,12 +258,7 @@ async fn device_profiles_preserve_priority_order() {
 
     // Clearing removes all rows.
     repo.set_device_profiles(device_id, &[]).await.unwrap();
-    assert!(
-        repo.get_device_profiles(device_id)
-            .await
-            .unwrap()
-            .is_empty()
-    );
+    wardnet_test_support::assert_empty!(repo.get_device_profiles(device_id).await.unwrap());
 }
 
 #[tokio::test]
@@ -304,12 +299,7 @@ async fn assignment_cascades_on_device_delete() {
         .unwrap();
 
     // The assignment row is gone; the profile itself survives.
-    assert!(
-        repo.get_device_profiles(device_id)
-            .await
-            .unwrap()
-            .is_empty()
-    );
+    wardnet_test_support::assert_empty!(repo.get_device_profiles(device_id).await.unwrap());
     assert_eq!(repo.list_profiles().await.unwrap().len(), 1);
 }
 
@@ -346,5 +336,5 @@ async fn list_profile_devices_returns_assigned_devices() {
 
     // A profile with no assignments reverses to an empty list.
     let p3 = repo.create_profile(&profile_row("unused")).await.unwrap();
-    assert!(repo.list_profile_devices(p3.id).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.list_profile_devices(p3.id).await.unwrap());
 }

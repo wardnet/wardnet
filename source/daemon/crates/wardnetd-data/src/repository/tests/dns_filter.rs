@@ -395,7 +395,7 @@ async fn upsert_device_settings_then_find() {
     let s = repo.find_device_settings(dev).await.unwrap().unwrap();
     assert_eq!(s.device_id, dev);
     assert!(!s.enabled);
-    assert!(s.profile_ids.is_empty());
+    wardnet_test_support::assert_empty!(s.profile_ids);
 
     // Upsert again (idempotent).
     repo.upsert_device_settings(&DeviceSettingsRow {
@@ -598,7 +598,7 @@ async fn set_dns_filter_config_clears_default_with_empty_vec() {
     .unwrap();
 
     let cfg = repo.get_dns_filter_config().await.unwrap();
-    assert!(cfg.default_profile_ids.is_empty());
+    wardnet_test_support::assert_empty!(cfg.default_profile_ids);
 }
 
 #[tokio::test]

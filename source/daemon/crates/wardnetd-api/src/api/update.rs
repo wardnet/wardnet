@@ -110,7 +110,7 @@ pub async fn install(
     _auth: SessionAuth,
     body: Option<Json<InstallUpdateRequest>>,
 ) -> Result<Json<InstallUpdateResponse>, AppError> {
-    let req = body.map(|b| b.0).unwrap_or_default();
+    let req = body.map_or_default(|b| b.0);
     Ok(Json(state.update_service().install(req).await?))
 }
 

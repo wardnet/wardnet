@@ -102,6 +102,6 @@ async fn clear_removes_everything_and_reports_the_count() {
         .unwrap();
 
     assert_eq!(repo.clear().await.unwrap(), 2);
-    assert!(repo.list_recent(10).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.list_recent(10).await.unwrap());
     assert_eq!(repo.clear().await.unwrap(), 0);
 }

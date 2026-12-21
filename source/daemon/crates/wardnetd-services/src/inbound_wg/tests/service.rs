@@ -662,7 +662,7 @@ async fn add_peer_rejected_when_disabled() {
     let result = auth_context::with_context(admin_ctx(), h.service.add_peer(device_id, None)).await;
     assert!(result.is_err(), "add_peer must fail when server disabled");
     // Nothing was persisted or pushed to the interface.
-    assert!(h.peers.find_all().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.peers.find_all().await.unwrap());
     assert!(h.interface.added_peers.lock().unwrap().is_empty());
 }
 
@@ -680,7 +680,7 @@ async fn add_peer_rejected_for_unmanaged_device() {
         "an unmanaged (unnamed) device must be rejected, got {result:?}"
     );
     // Nothing was persisted or pushed to the interface.
-    assert!(h.peers.find_all().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.peers.find_all().await.unwrap());
     assert!(h.interface.added_peers.lock().unwrap().is_empty());
 }
 
@@ -791,7 +791,7 @@ async fn remove_peer_deletes_row() {
     auth_context::with_context(admin_ctx(), h.service.remove_peer(peer.id))
         .await
         .expect("remove succeeds");
-    assert!(h.peers.find_all().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(h.peers.find_all().await.unwrap());
     assert_eq!(h.interface.removed_peers.lock().unwrap().len(), 1);
 }
 

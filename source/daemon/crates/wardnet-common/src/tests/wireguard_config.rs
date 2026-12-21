@@ -14,16 +14,28 @@ PublicKey = BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=
         config.interface.private_key,
         "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
     );
-    assert!(config.interface.address.is_empty());
+    assert!(
+        config.interface.address.is_empty(),
+        "{:?}",
+        config.interface.address
+    );
     assert!(config.interface.listen_port.is_none());
-    assert!(config.interface.dns.is_empty());
+    assert!(
+        config.interface.dns.is_empty(),
+        "{:?}",
+        config.interface.dns
+    );
     assert_eq!(config.peers.len(), 1);
     assert_eq!(
         config.peers[0].public_key,
         "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB="
     );
     assert!(config.peers[0].endpoint.is_none());
-    assert!(config.peers[0].allowed_ips.is_empty());
+    assert!(
+        config.peers[0].allowed_ips.is_empty(),
+        "{:?}",
+        config.peers[0].allowed_ips
+    );
     assert!(config.peers[0].preshared_key.is_none());
     assert!(config.peers[0].persistent_keepalive.is_none());
 }

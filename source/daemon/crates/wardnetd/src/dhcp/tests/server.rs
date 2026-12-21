@@ -540,7 +540,7 @@ fn build_response_creates_valid_offer() {
     let mut buf = Vec::new();
     let mut encoder = Encoder::new(&mut buf);
     response.encode(&mut encoder).unwrap();
-    assert!(!buf.is_empty());
+    wardnet_test_support::assert_not_empty!(buf);
 
     let decoded = Message::decode(&mut Decoder::new(&buf)).unwrap();
     assert_eq!(decoded.yiaddr(), lease.ip_address);
@@ -592,7 +592,7 @@ fn build_response_includes_router_and_dns() {
                 has_router = true;
             }
             DhcpOption::DomainNameServer(servers) => {
-                assert!(!servers.is_empty());
+                wardnet_test_support::assert_not_empty!(servers);
                 has_dns = true;
             }
             DhcpOption::AddressLeaseTime(t) => {
@@ -1149,7 +1149,7 @@ async fn server_loop_release_from_lease_ip_releases_lease() {
     let socket = run_server_loop_until_idle(socket, service).await;
 
     // RELEASE never produces a response.
-    assert!(socket.sent_messages().await.is_empty());
+    wardnet_test_support::assert_empty!(socket.sent_messages().await);
 
     // The lease was released because the source matched its recorded IP.
     let calls = mock_service.recorded_calls().await;
@@ -1176,7 +1176,7 @@ async fn server_loop_release_from_spoofed_source_does_not_release_lease() {
     let socket = run_server_loop_until_idle(socket, service).await;
 
     // RELEASE never produces a response.
-    assert!(socket.sent_messages().await.is_empty());
+    wardnet_test_support::assert_empty!(socket.sent_messages().await);
 
     // Crucially, `release_lease` was never called — the victim keeps its lease.
     let calls = mock_service.recorded_calls().await;
@@ -1207,7 +1207,7 @@ async fn server_loop_release_with_forged_ciaddr_does_not_release_lease() {
     let socket = run_server_loop_until_idle(socket, service).await;
 
     // RELEASE never produces a response.
-    assert!(socket.sent_messages().await.is_empty());
+    wardnet_test_support::assert_empty!(socket.sent_messages().await);
 
     // The victim keeps its lease: trusting `ciaddr` would have wrongly freed it.
     let calls = mock_service.recorded_calls().await;
@@ -1232,7 +1232,7 @@ async fn server_loop_release_from_ipv6_source_does_not_release_lease() {
     socket.push_message(&release, ipv6_src).await;
 
     let socket = run_server_loop_until_idle(socket, service).await;
-    assert!(socket.sent_messages().await.is_empty());
+    wardnet_test_support::assert_empty!(socket.sent_messages().await);
 
     let calls = mock_service.recorded_calls().await;
     assert!(
@@ -1255,7 +1255,7 @@ async fn server_loop_release_for_unknown_mac_does_not_release_lease() {
     socket.push_message(&release, src).await;
 
     let socket = run_server_loop_until_idle(socket, service).await;
-    assert!(socket.sent_messages().await.is_empty());
+    wardnet_test_support::assert_empty!(socket.sent_messages().await);
 
     let calls = mock_service.recorded_calls().await;
     assert!(
@@ -1278,7 +1278,7 @@ async fn server_loop_release_lookup_error_does_not_release_lease() {
     socket.push_message(&release, lease_src).await;
 
     let socket = run_server_loop_until_idle(socket, service).await;
-    assert!(socket.sent_messages().await.is_empty());
+    wardnet_test_support::assert_empty!(socket.sent_messages().await);
 
     let calls = mock_service.recorded_calls().await;
     assert!(
@@ -1302,7 +1302,7 @@ async fn server_loop_release_service_error_is_logged_and_swallowed() {
     socket.push_message(&release, lease_src).await;
 
     let socket = run_server_loop_until_idle(socket, service).await;
-    assert!(socket.sent_messages().await.is_empty());
+    wardnet_test_support::assert_empty!(socket.sent_messages().await);
 
     // The release was authorised and attempted even though the service errored.
     let calls = mock_service.recorded_calls().await;
@@ -1361,7 +1361,7 @@ async fn server_loop_ignores_message_without_type() {
         "message without type should be ignored"
     );
     let calls = mock_service.recorded_calls().await;
-    assert!(calls.is_empty());
+    wardnet_test_support::assert_empty!(calls);
 }
 
 #[tokio::test]
@@ -1769,7 +1769,7 @@ async fn server_loop_ignores_unsupported_message_type() {
 
     // Service should not have been called.
     let calls = mock_service.recorded_calls().await;
-    assert!(calls.is_empty());
+    wardnet_test_support::assert_empty!(calls);
 }
 
 // ---------------------------------------------------------------------------
@@ -1934,7 +1934,7 @@ async fn server_loop_handles_discover_error_gracefully() {
 
     // No OFFER should be sent (discover failed), and no response for RELEASE.
     let messages = socket.sent_messages().await;
-    assert!(messages.is_empty());
+    wardnet_test_support::assert_empty!(messages);
 }
 
 #[tokio::test]
@@ -2026,7 +2026,7 @@ async fn server_loop_handles_request_error_gracefully() {
 
     // No ACK should be sent (renew failed).
     let messages = socket.sent_messages().await;
-    assert!(messages.is_empty());
+    wardnet_test_support::assert_empty!(messages);
 }
 
 // ---------------------------------------------------------------------------

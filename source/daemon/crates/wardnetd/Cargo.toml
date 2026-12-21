@@ -131,6 +131,9 @@ tempfile.workspace = true
 # https://crates.io/crates/criterion — macro-benchmark harness for the DNS
 # resolution pipeline (see benches/); needs the `bench-internals` feature.
 criterion.workspace = true
+# Workspace crate: shared test helpers, including the `assert_empty!` and
+# `assert_not_empty!` macros.
+wardnet-test-support.workspace = true
 
 # End-to-end macro-benchmarks for the DNS resolution pipeline: one line per
 # resolution branch (cache-hit, cache-miss→upstream, filter block/rewrite,

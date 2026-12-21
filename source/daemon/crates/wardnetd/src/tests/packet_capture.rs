@@ -126,14 +126,14 @@ fn subnet_hosts_slash_31() {
         Ipv4Addr::new(10, 0, 0, 0),
         Ipv4Addr::new(255, 255, 255, 254),
     );
-    assert!(hosts.is_empty());
+    wardnet_test_support::assert_empty!(hosts);
 }
 
 #[test]
 fn subnet_hosts_slash_32() {
     // /32 = single address, no hosts
     let hosts = subnet_hosts(Ipv4Addr::new(10, 0, 0, 1), Ipv4Addr::BROADCAST);
-    assert!(hosts.is_empty());
+    wardnet_test_support::assert_empty!(hosts);
 }
 
 #[test]

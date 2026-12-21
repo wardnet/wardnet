@@ -625,7 +625,7 @@ async fn shutdown_without_events_completes_cleanly() {
     listener.shutdown().await;
 
     let calls = routing.take_calls();
-    assert!(calls.is_empty());
+    wardnet_test_support::assert_empty!(calls);
 }
 
 #[tokio::test]

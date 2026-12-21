@@ -458,11 +458,10 @@ async fn sessions_cascade_when_the_user_is_deleted() {
 
     SqliteUserRepository::new(pool).delete(ANN).await.unwrap();
 
-    assert!(
+    wardnet_test_support::assert_empty!(
         repo.list_for_user(ANN, "2026-08-11T00:00:00Z")
             .await
             .unwrap()
-            .is_empty()
     );
 }
 
@@ -536,10 +535,9 @@ async fn list_for_user_hides_sessions_past_their_ceiling() {
     )
     .await;
 
-    assert!(
+    wardnet_test_support::assert_empty!(
         repo.list_for_user(ANN, "2026-08-11T00:00:00Z")
             .await
             .unwrap()
-            .is_empty()
     );
 }

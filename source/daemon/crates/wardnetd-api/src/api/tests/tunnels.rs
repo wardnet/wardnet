@@ -472,7 +472,7 @@ async fn list_tunnels_returns_empty() {
 
     let (status, json) = get_json(app, "/api/tunnels").await;
     assert_eq!(status, StatusCode::OK);
-    assert!(json["tunnels"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_empty!(json["tunnels"].as_array().unwrap());
 }
 
 #[tokio::test]
@@ -717,7 +717,7 @@ async fn list_tunnel_devices_returns_empty_list() {
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert!(json["devices"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_empty!(json["devices"].as_array().unwrap());
 }
 
 #[tokio::test]

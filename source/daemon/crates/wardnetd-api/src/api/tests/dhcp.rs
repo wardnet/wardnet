@@ -424,7 +424,7 @@ async fn list_leases_returns_empty() {
 
     let (status, json) = get_json(app, "/api/dhcp/leases").await;
     assert_eq!(status, StatusCode::OK);
-    assert!(json["leases"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_empty!(json["leases"].as_array().unwrap());
 }
 
 #[tokio::test]
@@ -434,7 +434,7 @@ async fn list_reservations_returns_empty() {
 
     let (status, json) = get_json(app, "/api/dhcp/reservations").await;
     assert_eq!(status, StatusCode::OK);
-    assert!(json["reservations"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_empty!(json["reservations"].as_array().unwrap());
 }
 
 // ---------------------------------------------------------------------------

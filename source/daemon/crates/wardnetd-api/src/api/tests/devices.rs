@@ -1249,7 +1249,7 @@ async fn list_devices_returns_empty() {
 
     let (status, json) = get_json(app, "/api/devices").await;
     assert_eq!(status, StatusCode::OK);
-    assert!(json["devices"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_empty!(json["devices"].as_array().unwrap());
 }
 
 #[tokio::test]

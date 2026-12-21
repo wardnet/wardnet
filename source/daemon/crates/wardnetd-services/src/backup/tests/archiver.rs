@@ -107,7 +107,7 @@ async fn pack_unpack_round_trip_with_empty_secrets_list() {
     assert_eq!(decoded.manifest, contents.manifest);
     assert_eq!(decoded.database_bytes, contents.database_bytes);
     assert_eq!(decoded.config_bytes, contents.config_bytes);
-    assert!(decoded.secrets.is_empty());
+    wardnet_test_support::assert_empty!(decoded.secrets);
 }
 
 #[test]
@@ -189,7 +189,7 @@ async fn pack_is_non_empty_and_not_plaintext() {
         .await
         .unwrap();
 
-    assert!(!encrypted.is_empty());
+    wardnet_test_support::assert_not_empty!(encrypted);
     // The plaintext marker must not appear in the ciphertext.
     assert!(
         !encrypted

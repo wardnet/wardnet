@@ -341,5 +341,5 @@ async fn credentials_cascade_when_the_user_is_deleted() {
 
     SqliteUserRepository::new(pool).delete(ANN).await.unwrap();
 
-    assert!(repo.list_for_user(ANN).await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.list_for_user(ANN).await.unwrap());
 }

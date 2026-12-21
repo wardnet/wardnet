@@ -160,7 +160,7 @@ async fn find_all_by_ip_empty_returns_none() {
     insert_device_seen_at(&pool, DEV2, "aa:bb:cc:dd:ee:02", "", "2026-03-08T00:00:00Z").await;
     let repo = SqliteDeviceRepository::new(pool);
 
-    assert!(repo.find_all_by_ip("").await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.find_all_by_ip("").await.unwrap());
 }
 
 // Regression for issue #831: clearing a departed device's `last_ip` must make
@@ -898,7 +898,7 @@ async fn delete_unmanaged_before_prunes_a_departed_device_with_a_cleared_ip() {
     let pruned = repo.delete_unmanaged_before(CUTOFF).await.unwrap();
 
     assert_eq!(pruned.len(), 2, "a cleared last_ip must not exempt a row");
-    assert!(device_ids(&pool).await.is_empty());
+    wardnet_test_support::assert_empty!(device_ids(&pool).await);
 }
 
 #[tokio::test]
@@ -907,12 +907,7 @@ async fn delete_unmanaged_before_returns_empty_when_nothing_matches() {
     insert_device_seen_at(&pool, DEV1, "aa:bb:cc:dd:ee:01", "192.168.1.10", RECENT).await;
 
     let repo = SqliteDeviceRepository::new(pool.clone());
-    assert!(
-        repo.delete_unmanaged_before(CUTOFF)
-            .await
-            .unwrap()
-            .is_empty()
-    );
+    wardnet_test_support::assert_empty!(repo.delete_unmanaged_before(CUTOFF).await.unwrap());
     assert_eq!(device_ids(&pool).await, vec![DEV1.to_owned()]);
 }
 

@@ -2529,7 +2529,7 @@ async fn probe_latencies_skips_down_tunnels() {
 
     h.svc.probe_latencies().await.unwrap();
 
-    assert!(h.latency_prober.calls().is_empty());
+    wardnet_test_support::assert_empty!(h.latency_prober.calls());
     assert!(drain_latency_rtt(&h, id).is_none());
 }
 
@@ -2582,7 +2582,7 @@ async fn list_tunnel_devices_returns_empty_for_known_tunnel() {
     let result = auth_context::with_context(admin_ctx(), h.svc.list_tunnel_devices(id))
         .await
         .unwrap();
-    assert!(result.devices.is_empty());
+    wardnet_test_support::assert_empty!(result.devices);
 }
 
 #[tokio::test]

@@ -768,7 +768,7 @@ async fn update_filter_config_partial_update_semantics() {
             .await
             .unwrap();
         assert!(!resp.config.enabled);
-        assert!(resp.config.default_profile_ids.is_empty());
+        wardnet_test_support::assert_empty!(resp.config.default_profile_ids);
 
         // None = leave alone — re-set enabled but don't touch default.
         let resp = h
@@ -781,7 +781,7 @@ async fn update_filter_config_partial_update_semantics() {
             .await
             .unwrap();
         assert!(resp.config.enabled);
-        assert!(resp.config.default_profile_ids.is_empty());
+        wardnet_test_support::assert_empty!(resp.config.default_profile_ids);
     })
     .await;
 }
@@ -1140,7 +1140,7 @@ async fn get_device_settings_for_unconfigured_device_returns_defaults() {
     as_admin(async {
         let resp = h.service.get_device_settings(device_id).await.unwrap();
         assert!(resp.settings.enabled);
-        assert!(resp.settings.profile_ids.is_empty());
+        wardnet_test_support::assert_empty!(resp.settings.profile_ids);
     })
     .await;
 }

@@ -251,7 +251,7 @@ async fn export_happy_path_returns_encrypted_bytes() {
     let bytes = auth_context::with_context(admin_ctx(), h.svc.export(req))
         .await
         .unwrap();
-    assert!(!bytes.is_empty());
+    wardnet_test_support::assert_not_empty!(bytes);
     // Age streams start with the fixed "age-encryption.org/v1" header line.
     assert!(
         bytes.starts_with(b"age-encryption.org/v1\n"),
@@ -370,7 +370,7 @@ async fn list_snapshots_is_empty_before_any_restore() {
     let resp = auth_context::with_context(admin_ctx(), h.svc.list_snapshots())
         .await
         .unwrap();
-    assert!(resp.snapshots.is_empty());
+    wardnet_test_support::assert_empty!(resp.snapshots);
 }
 
 #[tokio::test]

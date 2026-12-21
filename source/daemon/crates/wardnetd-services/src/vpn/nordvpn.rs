@@ -312,8 +312,7 @@ impl NordVpnProvider {
             country_code: s
                 .locations
                 .first()
-                .map(|l| l.country.code.to_uppercase())
-                .unwrap_or_default(),
+                .map_or_default(|l| l.country.code.to_uppercase()),
             city: s
                 .locations
                 .first()

@@ -21,7 +21,7 @@ fn latency(address: &str, avg_latency_ms: Option<f64>, reachable: bool) -> Upstr
 fn a_fresh_handle_knows_nothing() {
     let health = UpstreamHealth::new();
     assert!(health.snapshot().is_empty());
-    assert!(health.unreachable().is_empty());
+    wardnet_test_support::assert_empty!(health.unreachable());
     assert!(
         !health.is_unreachable("1.1.1.1"),
         "unmeasured is not unreachable"
@@ -38,7 +38,7 @@ fn publishing_replaces_the_whole_snapshot() {
     // A later round that no longer lists the address drops it entirely — the
     // snapshot is the whole truth, not an accumulating log.
     health.publish(vec![latency("8.8.8.8", Some(30.0), true)]);
-    assert!(health.unreachable().is_empty());
+    wardnet_test_support::assert_empty!(health.unreachable());
     assert!(!health.is_unreachable("1.1.1.1"));
 }
 

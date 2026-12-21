@@ -741,7 +741,7 @@ async fn enable_without_entitlement_is_forbidden() {
             .unwrap()
             .is_none()
     );
-    assert!(h.dns_local.record_domains().is_empty());
+    wardnet_test_support::assert_empty!(h.dns_local.record_domains());
 }
 
 #[tokio::test]
@@ -784,7 +784,7 @@ async fn disable_is_allowed_without_entitlement_and_removes_wildcard() {
         h.system_config.get("private_dns_enabled").await.unwrap(),
         Some("false".to_owned())
     );
-    assert!(h.dns_local.record_domains().is_empty());
+    wardnet_test_support::assert_empty!(h.dns_local.record_domains());
 }
 
 // -- Grant / revoke --------------------------------------------------------

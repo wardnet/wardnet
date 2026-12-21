@@ -1206,7 +1206,7 @@ async fn scan_departures_ignores_recent() {
 
     // Scan with a very large timeout -- device should not be departed.
     let departed = h.scan_departures(3600).await.unwrap();
-    assert!(departed.is_empty());
+    wardnet_test_support::assert_empty!(departed);
 
     // No events emitted.
     let events = h.events.published_events();

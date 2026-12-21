@@ -147,7 +147,7 @@ async fn login_success() {
         .await
         .expect("login should succeed");
 
-    assert!(!login.token.is_empty());
+    wardnet_test_support::assert_not_empty!(login.token);
     assert_eq!(login.max_age_seconds, SESSION_HOURS * 3600);
 
     // The session row is written against the credential's user, with the
@@ -724,7 +724,7 @@ async fn refresh_session_rotates_the_token() {
             .await
             .unwrap();
 
-    assert!(!result.token.is_empty());
+    wardnet_test_support::assert_not_empty!(result.token);
     assert_ne!(result.token, "old-token");
     assert_eq!(result.max_age_seconds, REMEMBER_HOURS * 3600);
     // The stored hash is the new token's: a captured old token is now useless.

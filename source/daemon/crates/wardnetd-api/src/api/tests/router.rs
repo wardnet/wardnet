@@ -159,7 +159,7 @@ async fn info_endpoint_works_through_full_router() {
         .expect("readable body");
     let json: wardnet_common::api::InfoResponse =
         serde_json::from_slice(&body).expect("valid JSON");
-    assert!(!json.version.is_empty());
+    wardnet_test_support::assert_not_empty!(json.version);
 }
 
 /// Authenticated routes should return 401 when no credentials are provided,

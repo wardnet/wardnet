@@ -493,7 +493,7 @@ fn health(entries: &[(&str, bool)]) -> Arc<UpstreamHealth> {
 async fn reports_nothing_while_every_upstream_answers() {
     let detector =
         DnsUpstreamUnreachableDetector::new(health(&[("1.1.1.1", true), ("8.8.8.8", true)]));
-    assert!(detector.detect().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(detector.detect().await.unwrap());
 }
 
 #[tokio::test]
@@ -502,7 +502,7 @@ async fn reports_nothing_when_nothing_has_been_measured() {
     // is not serving. Neither is evidence that an upstream is down, and
     // raising an anomaly from it would alert on every startup.
     let detector = DnsUpstreamUnreachableDetector::new(Arc::new(UpstreamHealth::new()));
-    assert!(detector.detect().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(detector.detect().await.unwrap());
 }
 
 #[tokio::test]

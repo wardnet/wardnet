@@ -240,10 +240,8 @@ async fn rollback_writes_request_marker_when_old_binary_present() {
 
     assert!(staging.join("wardnetd-rollback.request").exists());
     // Request is empty (marker only, no body).
-    assert!(
-        std::fs::read(staging.join("wardnetd-rollback.request"))
-            .unwrap()
-            .is_empty(),
+    wardnet_test_support::assert_empty!(
+        std::fs::read(staging.join("wardnetd-rollback.request")).unwrap()
     );
 }
 

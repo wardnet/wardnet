@@ -99,10 +99,8 @@ async fn reports_nothing_when_teardown_succeeds() {
         RecordingTunnelInterface::new(log.clone(), &["wg_ward0"]),
     );
 
-    assert!(
-        teardown_runtime_state(&firewall, TunnelTeardown::Interface(&tunnels), &inbound)
-            .await
-            .is_empty()
+    wardnet_test_support::assert_empty!(
+        teardown_runtime_state(&firewall, TunnelTeardown::Interface(&tunnels), &inbound).await
     );
 }
 

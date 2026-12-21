@@ -41,7 +41,7 @@ fn leaves_foreign_wireguard_interfaces_alone() {
         "wgward0".to_owned(), // no underscore: not ours
     ];
 
-    assert!(wardnet_tunnel_interfaces(all).is_empty());
+    wardnet_test_support::assert_empty!(wardnet_tunnel_interfaces(all));
 }
 
 #[test]
@@ -55,5 +55,5 @@ fn excludes_the_inbound_server_from_the_tunnel_sweep() {
 
 #[test]
 fn tolerates_a_host_with_no_wireguard_devices() {
-    assert!(wardnet_tunnel_interfaces(Vec::new()).is_empty());
+    wardnet_test_support::assert_empty!(wardnet_tunnel_interfaces(Vec::new()));
 }

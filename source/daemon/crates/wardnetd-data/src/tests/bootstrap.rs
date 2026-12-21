@@ -186,8 +186,8 @@ async fn skips_when_user_already_exists() {
 
     bootstrap_admin(&dyn_users, &dyn_creds, None).await.unwrap();
 
-    assert!(users.created_users().is_empty());
-    assert!(creds.set_passwords().is_empty());
+    wardnet_test_support::assert_empty!(users.created_users());
+    wardnet_test_support::assert_empty!(creds.set_passwords());
 }
 
 #[tokio::test]
@@ -238,8 +238,8 @@ async fn defers_to_setup_wizard_when_no_config() {
 
     bootstrap_admin(&dyn_users, &dyn_creds, None).await.unwrap();
 
-    assert!(users.created_users().is_empty());
-    assert!(creds.set_passwords().is_empty());
+    wardnet_test_support::assert_empty!(users.created_users());
+    wardnet_test_support::assert_empty!(creds.set_passwords());
 }
 
 // -- bootstrap_system_config -------------------------------------------------

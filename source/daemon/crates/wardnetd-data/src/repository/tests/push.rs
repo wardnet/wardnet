@@ -144,11 +144,10 @@ async fn delete_by_owner_vs_endpoint() {
         .await
         .unwrap();
     assert_eq!(removed, 1);
-    assert!(
+    wardnet_test_support::assert_empty!(
         repo.list_by_owner(OWNER_KIND_DEVICE, "mac-1")
             .await
             .unwrap()
-            .is_empty()
     );
 }
 
@@ -176,5 +175,5 @@ async fn delete_by_owner_and_endpoint_is_owner_scoped() {
         .await
         .unwrap();
     assert_eq!(removed, 1);
-    assert!(repo.list_admins().await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(repo.list_admins().await.unwrap());
 }

@@ -63,9 +63,9 @@ async fn default_identification_service_is_a_silent_no_op() {
     // this shape, and a build that has not wired identification must not make
     // the button look broken (issue #1116).
     let probe = svc.probe_device("dev-1").await.unwrap();
-    assert!(probe.ports_probed.is_empty());
-    assert!(probe.answering_ports.is_empty());
-    assert!(svc.signals_for("dev-1").await.unwrap().is_empty());
+    wardnet_test_support::assert_empty!(probe.ports_probed);
+    wardnet_test_support::assert_empty!(probe.answering_ports);
+    wardnet_test_support::assert_empty!(svc.signals_for("dev-1").await.unwrap());
 }
 
 #[test]

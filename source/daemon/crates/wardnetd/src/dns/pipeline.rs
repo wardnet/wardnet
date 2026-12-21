@@ -385,8 +385,7 @@ impl QueryPipeline {
         {
             let ptr_records: Vec<(String, u32)> = view
                 .reverse_lookup(ptr_ip)
-                .map(|recs| recs.iter().map(|r| (r.domain.clone(), r.ttl)).collect())
-                .unwrap_or_default();
+                .map_or_default(|recs| recs.iter().map(|r| (r.domain.clone(), r.ttl)).collect());
             // The address "exists" in the zone iff some forward record names it;
             // that decides NODATA vs NXDOMAIN below even if every target then
             // fails to render.

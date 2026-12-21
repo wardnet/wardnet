@@ -321,7 +321,7 @@ async fn profile_devices_lists_assigned_devices() {
     let resp = app.clone().oneshot(get_req(&dev_path)).await.unwrap();
     assert_eq!(resp.status(), StatusCode::OK);
     let v = body_json(resp).await;
-    assert!(v["device_ids"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_empty!(v["device_ids"].as_array().unwrap());
 
     // Assign the profile to the seeded device.
     let assign_path = format!("/api/routing/devices/{DEVICE_ID}/profiles");
@@ -437,7 +437,7 @@ async fn rule_update_then_delete() {
 
     let resp = app.oneshot(get_req(&rules_path)).await.unwrap();
     let v = body_json(resp).await;
-    assert!(v["rules"].as_array().unwrap().is_empty());
+    wardnet_test_support::assert_empty!(v["rules"].as_array().unwrap());
 }
 
 #[tokio::test]

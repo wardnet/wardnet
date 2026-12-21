@@ -25,7 +25,7 @@ async fn find_all_empty() {
     let repo = SqliteApiKeyRepository::new(pool);
 
     let keys = repo.find_all_hashes().await.unwrap();
-    assert!(keys.is_empty());
+    wardnet_test_support::assert_empty!(keys);
 }
 
 #[tokio::test]
