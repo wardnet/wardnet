@@ -142,7 +142,9 @@ pub trait SystemService: Send + Sync {
 ///
 /// Holds a persistent `sysinfo::System` instance behind a `tokio::sync::Mutex`
 /// so that successive calls to `status()` produce accurate CPU readings
-/// (sysinfo needs two measurement points to compute CPU usage).
+/// (sysinfo needs two measurement points to compute CPU usage). The instance
+/// is `None` when sysinfo cannot read the platform, and CPU and memory then
+/// read as zero rather than failing `status()`.
 ///
 /// Also carries the daemon's shutdown [`CancellationToken`].
 /// `request_restart` cancels it after a short grace period, which in
@@ -155,7 +157,7 @@ pub struct SystemServiceImpl {
     system_config: Arc<dyn SystemConfigRepository>,
     tunnel_repo: Arc<dyn TunnelRepository>,
     started_at: Instant,
-    sysinfo: tokio::sync::Mutex<System>,
+    sysinfo: tokio::sync::Mutex<Option<System>>,
     shutdown_token: CancellationToken,
     power_ops: Arc<dyn SystemPowerOps>,
     network_inspector: Arc<dyn NetworkInspector>,
@@ -179,7 +181,13 @@ impl SystemServiceImpl {
             system_config,
             tunnel_repo,
             started_at,
-            sysinfo: tokio::sync::Mutex::new(System::new_all()),
+            sysinfo: tokio::sync::Mutex::new(
+                System::new_all()
+                    .inspect_err(|e| {
+                        tracing::warn!(error = %e, "sysinfo unavailable, cpu and memory read as zero: {e}");
+                    })
+                    .ok(),
+            ),
             shutdown_token,
             power_ops,
             network_inspector,
@@ -235,20 +243,28 @@ impl SystemService for SystemServiceImpl {
 
         // Refresh CPU and memory readings from the persistent sysinfo instance.
         let (cpu_usage_percent, memory_used_bytes, memory_total_bytes) = {
-            let mut sys = self.sysinfo.lock().await;
-            sys.refresh_cpu_all();
-            sys.refresh_memory();
-            (
-                sys.global_cpu_usage(),
-                sys.used_memory(),
-                sys.total_memory(),
-            )
+            let mut guard = self.sysinfo.lock().await;
+            guard.as_mut().map_or((0.0, 0, 0), |sys| {
+                sys.refresh_cpu_all();
+                sys.refresh_memory();
+                (
+                    sys.global_cpu_usage(),
+                    sys.used_memory(),
+                    sys.total_memory(),
+                )
+            })
         };
 
         let (disk_free_bytes, disk_total_bytes) = if let Some(ref db_path) = self.db_path {
             let path = db_path.clone();
             tokio::task::spawn_blocking(move || {
-                let disks = Disks::new_with_refreshed_list();
+                let disks = match Disks::new_with_refreshed_list() {
+                    Ok(disks) => disks,
+                    Err(e) => {
+                        tracing::warn!(error = %e, "disk list unavailable, disk space reads as zero: {e}");
+                        return (0, 0);
+                    }
+                };
                 let best = disks
                     .iter()
                     .filter(|d| path.starts_with(d.mount_point()))
