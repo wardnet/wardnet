@@ -237,7 +237,7 @@ surge-ping = "0.9"
 # https://crates.io/crates/rtnetlink
 rtnetlink = "0.23"
 # https://crates.io/crates/netlink-packet-route
-netlink-packet-route = "0.33"
+netlink-packet-route = "0.34"
 # https://crates.io/crates/netlink-sys
 netlink-sys = "0.9"
 # https://crates.io/crates/rustables — pure-Rust nftables over netlink (no nft
