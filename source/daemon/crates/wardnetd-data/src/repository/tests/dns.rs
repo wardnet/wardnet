@@ -385,6 +385,10 @@ async fn cleanup_prunes_orphaned_domains_and_keeps_live_ones() {
 ///
 /// The query plan covers one: a correlated `NOT EXISTS` rescans
 /// `dns_query_log` per lookup row and measured 135 s against a real database.
+/// SQLite resolves the `NOT IN` either as a list built from one pass over the
+/// log (`LIST SUBQUERY`) or as a membership probe of the `domain_id` index per
+/// lookup row (`USING INDEX … FOR IN-OPERATOR`); both stay bounded, and which
+/// one the planner picks depends on the SQLite release.
 ///
 /// The plan cannot cover the other. With `foreign_keys=ON` — which is how the
 /// daemon runs — SQLite proves each parent DELETE safe by scanning the child
@@ -437,8 +441,9 @@ async fn prune_scans_the_log_once() {
         .collect::<Vec<_>>()
         .join(" | ");
     assert!(
-        plan.contains("LIST SUBQUERY"),
-        "prune should resolve the log once into a list, got: {plan}"
+        plan.contains("LIST SUBQUERY")
+            || plan.contains("USING INDEX idx_dns_query_log_domain_id FOR IN-OPERATOR"),
+        "prune should resolve the log once into a list or probe the domain_id index, got: {plan}"
     );
     assert!(
         !plan.contains("CORRELATED"),

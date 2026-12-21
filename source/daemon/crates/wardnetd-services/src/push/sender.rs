@@ -21,7 +21,7 @@ use base64::engine::general_purpose::{URL_SAFE, URL_SAFE_NO_PAD};
 use web_push_native::p256::PublicKey;
 use web_push_native::p256::ecdsa::signature::Signer;
 use web_push_native::p256::ecdsa::{Signature, SigningKey};
-use web_push_native::p256::elliptic_curve::rand_core::OsRng;
+use web_push_native::p256::elliptic_curve::Generate;
 use web_push_native::{Auth, WebPushBuilder};
 
 /// Decode a base64url value, accepting both unpadded and padded input —
@@ -43,7 +43,7 @@ impl VapidKey {
     #[must_use]
     pub fn generate() -> Self {
         Self {
-            signing_key: SigningKey::random(&mut OsRng),
+            signing_key: SigningKey::generate(),
         }
     }
 
@@ -70,7 +70,7 @@ impl VapidKey {
     /// browser passes as `applicationServerKey` to `PushManager.subscribe`.
     #[must_use]
     pub fn public_key_base64url(&self) -> String {
-        let uncompressed = self.signing_key.verifying_key().to_encoded_point(false);
+        let uncompressed = self.signing_key.verifying_key().to_sec1_point(false);
         URL_SAFE_NO_PAD.encode(uncompressed.as_bytes())
     }
 }
@@ -189,12 +189,11 @@ impl ReqwestWebPushSender {
 
         let auth =
             decode_b64url(target.auth).map_err(|e| anyhow::anyhow!("bad auth secret: {e}"))?;
-        // The Web Push auth secret is exactly 16 bytes; `Auth::clone_from_slice`
-        // panics otherwise, so validate the length before handing it over.
-        if auth.len() != 16 {
-            anyhow::bail!("auth secret must be 16 bytes, got {}", auth.len());
-        }
-        let ua_auth = Auth::clone_from_slice(&auth);
+        // The Web Push auth secret is exactly 16 bytes.
+        let ua_auth: Auth = auth
+            .as_slice()
+            .try_into()
+            .map_err(|_| anyhow::anyhow!("auth secret must be 16 bytes, got {}", auth.len()))?;
 
         let authorization = vapid_authorization(&endpoint, &self.contact, vapid)?;
         let mut request = WebPushBuilder::new(endpoint, ua_public, ua_auth)
