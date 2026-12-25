@@ -5280,7 +5280,7 @@ __metadata:
     eslint-plugin-prettier: "npm:5.5.6"
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-plugin-react-refresh: "npm:0.5.8"
-    eslint-plugin-security: "npm:4.0.1"
+    eslint-plugin-security: "npm:4.2.1"
     globals: "npm:17.15.0"
     jsdom: "npm:31.3.0"
     lucide-react: "npm:1.91.0"
@@ -5367,7 +5367,7 @@ __metadata:
     eslint-plugin-prettier: "npm:5.5.6"
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-plugin-react-refresh: "npm:0.5.8"
-    eslint-plugin-security: "npm:4.0.1"
+    eslint-plugin-security: "npm:4.2.1"
     globals: "npm:17.15.0"
     jsdom: "npm:31.3.0"
     lucide-react: "npm:1.91.0"
@@ -5480,7 +5480,7 @@ __metadata:
     eslint-config-prettier: "npm:10.1.8"
     eslint-plugin-prettier: "npm:5.5.6"
     eslint-plugin-react-hooks: "npm:7.1.1"
-    eslint-plugin-security: "npm:4.0.1"
+    eslint-plugin-security: "npm:4.2.1"
     globals: "npm:17.15.0"
     jsdom: "npm:31.3.0"
     prettier: "npm:3.10.2"
@@ -6797,12 +6797,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-security@npm:4.0.1":
-  version: 4.0.1
-  resolution: "eslint-plugin-security@npm:4.0.1"
+"eslint-plugin-security@npm:4.2.1":
+  version: 4.2.1
+  resolution: "eslint-plugin-security@npm:4.2.1"
   dependencies:
     safe-regex: "npm:^2.1.1"
-  checksum: 10c0/5fdb3be0a1e3707198169f64635e1d904e0e31f53f008bdf99738210bdd9df62ba098015e165401d0a9a01eb958fe0fc69af3980008664af3b88a9b71cde18ed
+  checksum: 10c0/f3e217e7a7ca4c64d0899dc0c99c765b9650fcb0fbcb7f0e4e40f92af42a7dfae5bc953eb99bdd4c9c0f9a03b1369b0366d73756c530486cbeec51be466ae45f
   languageName: node
   linkType: hard
 
