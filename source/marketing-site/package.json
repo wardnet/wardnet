@@ -36,7 +36,7 @@
     "@eslint/js": "10.0.1",
     "@modyfi/vite-plugin-yaml": "1.1.1",
     "@octokit/rest": "22.0.1",
-    "@tailwindcss/vite": "4.3.3",
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
