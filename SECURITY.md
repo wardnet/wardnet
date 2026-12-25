@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Wardnet is in active development (Phase 1 MVP). Only the latest code on the `main` branch and the most recent tagged release receive security fixes.
+Wardnet is in active development (Phase 1 MVP). Only the latest release receives security fixes.
 
 ## Reporting a Vulnerability
 
@@ -20,6 +20,8 @@ You can expect:
 ## Scope
 
 This policy covers the `wardnetd` daemon, the `wctl` CLI, and the web UI served by the daemon. Third-party dependencies are tracked via Dependabot; if you find a vulnerability in a dependency that is not yet covered by an advisory, please report it upstream to the relevant project as well.
+
+What Wardnet protects, whom it trusts and which risks it accepts are in the [threat model](docs/THREAT_MODEL.md).
 
 ## Release signing and update trust
 
