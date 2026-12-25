@@ -34,7 +34,7 @@
     "react-dom": "19.3.0",
     "react-is": "^19.3.0",
     "react-router": "8.5.4",
-    "recharts": "^3.10.1",
+    "recharts": "^3.11.3",
     "tailwind-merge": "3.7.3",
     "zustand": "5.0.15"
   },
