@@ -142,6 +142,7 @@ Full walkthrough, configuration reference, and guides in the [**user documentati
 - [**User documentation**](https://wardnet.network/docs): installation, configuration, setup walkthrough, guides
 - [**Contributing guide**](CONTRIBUTING.md): reporting bugs, the PR process, conventions, licensing
 - [**Development guide**](docs/DEVELOPMENT.md): build, run locally, deploy
+- [**Architecture**](docs/ARCHITECTURE.md), [**threat model**](docs/THREAT_MODEL.md) and [**design system**](DESIGN.md): the module map, trust boundaries and visual language
 - [**Security policy & release signing**](SECURITY.md): reporting vulnerabilities, verifying releases
 - [**AI declaration**](ai-declaration.md): where and how much AI is used in developing Wardnet
 - [**Release notes**](docs/releases/): per-version changelogs
