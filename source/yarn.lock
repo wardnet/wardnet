@@ -5274,7 +5274,7 @@ __metadata:
     class-variance-authority: "npm:0.7.1"
     clsx: "npm:2.1.1"
     consola: "npm:^3.4.2"
-    cronstrue: "npm:3.68.0"
+    cronstrue: "npm:3.71.0"
     eslint: "npm:10.17.0"
     eslint-config-prettier: "npm:10.1.8"
     eslint-plugin-prettier: "npm:5.5.6"
@@ -5475,7 +5475,7 @@ __metadata:
     "@wardnet/ui": "npm:^0.3.0"
     clsx: "npm:2.1.1"
     consola: "npm:^3.4.2"
-    cronstrue: "npm:3.68.0"
+    cronstrue: "npm:3.71.0"
     eslint: "npm:10.17.0"
     eslint-config-prettier: "npm:10.1.8"
     eslint-plugin-prettier: "npm:5.5.6"
@@ -6116,12 +6116,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cronstrue@npm:3.68.0":
-  version: 3.68.0
-  resolution: "cronstrue@npm:3.68.0"
+"cronstrue@npm:3.71.0":
+  version: 3.71.0
+  resolution: "cronstrue@npm:3.71.0"
   bin:
     cronstrue: bin/cli.js
-  checksum: 10c0/91ae74e3875abfccc1457329e05e27217f05e64721acaaf9a167cb3e058c4a5b0e0b8afbab20315ab5e859a0058dc052dd452af4502ed4b5ec1f13363e1fcfc6
+  checksum: 10c0/800a6dc0a6d6af8c6d294f754d74df7dff13010fce14263b1c1e4e59bc4cb39ca0057ede7b596b9f13458e74c362f27c3df58204c1da88ed0dd185e3a75be8ec
   languageName: node
   linkType: hard
 
